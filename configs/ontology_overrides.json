@@ -1,0 +1,159 @@
+{
+  "sources": [
+    {"id": "src:UE", "name": "UE", "cn": "终端用户请求"},
+    {"id": "src:AF", "name": "AF", "cn": "应用功能网元请求"},
+    {"id": "src:NET", "name": "网内", "cn": "网络内部策略请求"}
+  ],
+  "scenes": [
+    {
+      "id": "scene:openlive_qos",
+      "name": "直播推流保障",
+      "business_id": "openlive",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range", "location"],
+      "confusable_scenes": ["scene:video_qos"]
+    },
+    {
+      "id": "scene:video_qos",
+      "name": "视频点播保障",
+      "business_id": "video",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range", "location"],
+      "confusable_scenes": ["scene:openlive_qos"]
+    },
+    {
+      "id": "scene:meeting_qos",
+      "name": "视频会议保障",
+      "business_id": "meeting",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range", "location"],
+      "confusable_scenes": ["scene:voip_qos"]
+    },
+    {
+      "id": "scene:game_qos",
+      "name": "竞技手游保障",
+      "business_id": "game",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range", "location"],
+      "confusable_scenes": ["scene:cloudgame_qos"]
+    },
+    {
+      "id": "scene:cloudgame_qos",
+      "name": "云游戏串流保障",
+      "business_id": "cloudgame",
+      "allowed_sources": ["src:UE", "src:AF"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range"],
+      "confusable_scenes": ["scene:game_qos"]
+    },
+    {
+      "id": "scene:voip_qos",
+      "name": "实时音视频通话保障",
+      "business_id": "voip",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "metric_or_goal"],
+      "optional_slots": ["time_range"],
+      "confusable_scenes": ["scene:meeting_qos"]
+    },
+    {
+      "id": "scene:download_qos",
+      "name": "大文件传输保障",
+      "business_id": "download",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity"],
+      "optional_slots": ["time_range", "metric_or_goal"],
+      "confusable_scenes": []
+    },
+    {
+      "id": "scene:browsing_qos",
+      "name": "网页浏览保障",
+      "business_id": "browsing",
+      "allowed_sources": ["src:UE", "src:NET"],
+      "required_slots": ["entity"],
+      "optional_slots": ["time_range"],
+      "confusable_scenes": []
+    },
+    {
+      "id": "scene:throttle_policy",
+      "name": "业务限速策略",
+      "business_id": "policy",
+      "allowed_sources": ["src:AF", "src:NET"],
+      "required_slots": ["entity", "action"],
+      "optional_slots": ["time_range"],
+      "confusable_scenes": []
+    },
+    {
+      "id": "scene:downgrade_policy",
+      "name": "画质降档策略",
+      "business_id": "policy",
+      "allowed_sources": ["src:UE", "src:AF", "src:NET"],
+      "required_slots": ["entity", "action"],
+      "optional_slots": ["time_range"],
+      "confusable_scenes": []
+    }
+  ],
+  "negation_exclusions": [
+    {"negated_action": "限速", "excludes_scene": "scene:throttle_policy"},
+    {"negated_action": "降档", "excludes_scene": "scene:downgrade_policy"},
+    {"negated_action": "降画质", "excludes_scene": "scene:downgrade_policy"}
+  ],
+  "sub_service_business_map": {
+    "开直播": "openlive",
+    "开直播推流": "openlive",
+    "直播推流": "openlive",
+    "开播": "openlive",
+    "推流": "openlive",
+    "openlive": "openlive",
+    "看直播": "video",
+    "观看直播": "video",
+    "live": "video",
+    "视频": "video",
+    "视频点播": "video",
+    "短视频": "video",
+    "shortvideo": "video",
+    "看剧": "video",
+    "番剧高清观看": "video",
+    "会议": "meeting",
+    "视频会议": "meeting",
+    "屏幕共享汇报": "meeting",
+    "远程协作会议": "meeting",
+    "meeting": "meeting",
+    "游戏": "game",
+    "竞技手游": "game",
+    "排位": "game",
+    "排位赛": "game",
+    "game": "game",
+    "云游戏": "cloudgame",
+    "云游戏串流": "cloudgame",
+    "视频通话": "voip",
+    "语音通话": "voip",
+    "通话": "voip",
+    "大文件传输": "download",
+    "下载": "download",
+    "上传": "download",
+    "网页浏览": "browsing"
+  },
+  "extra_abbreviations": {
+    "抖音": ["dy", "DY", "刷抖音"],
+    "王者荣耀": ["王者", "农药", "wzry"],
+    "腾讯会议": ["腾会", "tencentmeeting"],
+    "微信": ["wx", "wechat"],
+    "小红书": ["xhs", "红薯"],
+    "哔哩哔哩": ["b站", "B站", "小破站", "bilibili"],
+    "拼多多": ["pdd", "PDD"],
+    "三角洲行动": ["三角洲"]
+  },
+  "syntax_lexicon": {
+    "clause_splitters": ["顺便", "另外", "再帮我", "再保下", "再把", "同时", "以及", "还有", "；", ";"],
+    "negation_words": ["不要", "别", "不用", "无需", "切勿", "禁止", "不能", "不改"],
+    "correction_markers": ["不对改成", "不对，改成", "不对,改成", "改成", "其实要", "其实", "换成"],
+    "positive_actions": ["保障", "保一下", "保下", "申请", "开启", "加上", "拉到", "压到", "控制在", "保持", "加速", "优化", "调整", "设置"],
+    "negatable_actions": ["改时长", "改时间", "限速", "降档", "降画质", "取消", "关闭", "动"],
+    "non_exec_markers": ["如果", "假如", "会不会", "多扣流量吗", "怎么收费", "多少钱", "介绍一下", "是什么"],
+    "residual_risk_keywords": ["块钱", "扣费", "费用", "套餐升级", "否则", "除非", "要是"]
+  }
+}

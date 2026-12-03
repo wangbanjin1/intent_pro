@@ -1,0 +1,5371 @@
+{
+  "metadata": {
+    "sources": [
+      "C:\\lianjieagent\\cross_data_gen\\data\\whitelist",
+      "C:\\lianjieagent\\hybrid_memory_data\\configs\\default.json",
+      "C:\\lianjieagent\\intent_pro\\configs\\ontology_overrides.json"
+    ],
+    "syntax_lexicon": {
+      "clause_splitters": [
+        "顺便",
+        "另外",
+        "再帮我",
+        "再保下",
+        "再把",
+        "同时",
+        "以及",
+        "还有",
+        "；",
+        ";"
+      ],
+      "negation_words": [
+        "不要",
+        "别",
+        "不用",
+        "无需",
+        "切勿",
+        "禁止",
+        "不能",
+        "不改"
+      ],
+      "correction_markers": [
+        "不对改成",
+        "不对，改成",
+        "不对,改成",
+        "改成",
+        "其实要",
+        "其实",
+        "换成"
+      ],
+      "positive_actions": [
+        "保障",
+        "保一下",
+        "保下",
+        "申请",
+        "开启",
+        "加上",
+        "拉到",
+        "压到",
+        "控制在",
+        "保持",
+        "加速",
+        "优化",
+        "调整",
+        "设置"
+      ],
+      "negatable_actions": [
+        "改时长",
+        "改时间",
+        "限速",
+        "降档",
+        "降画质",
+        "取消",
+        "关闭",
+        "动"
+      ],
+      "non_exec_markers": [
+        "如果",
+        "假如",
+        "会不会",
+        "多扣流量吗",
+        "怎么收费",
+        "多少钱",
+        "介绍一下",
+        "是什么"
+      ],
+      "residual_risk_keywords": [
+        "块钱",
+        "扣费",
+        "费用",
+        "套餐升级",
+        "否则",
+        "除非",
+        "要是"
+      ]
+    },
+    "sub_service_business_map": {
+      "开直播": "openlive",
+      "开直播推流": "openlive",
+      "直播推流": "openlive",
+      "开播": "openlive",
+      "推流": "openlive",
+      "openlive": "openlive",
+      "看直播": "video",
+      "观看直播": "video",
+      "live": "video",
+      "视频": "video",
+      "视频点播": "video",
+      "短视频": "video",
+      "shortvideo": "video",
+      "看剧": "video",
+      "番剧高清观看": "video",
+      "会议": "meeting",
+      "视频会议": "meeting",
+      "屏幕共享汇报": "meeting",
+      "远程协作会议": "meeting",
+      "meeting": "meeting",
+      "游戏": "game",
+      "竞技手游": "game",
+      "排位": "game",
+      "排位赛": "game",
+      "game": "game",
+      "云游戏": "cloudgame",
+      "云游戏串流": "cloudgame",
+      "视频通话": "voip",
+      "语音通话": "voip",
+      "通话": "voip",
+      "大文件传输": "download",
+      "下载": "download",
+      "上传": "download",
+      "网页浏览": "browsing"
+    },
+    "slot_synonyms": {
+      "resolution": {
+        "1080p": {
+          "good_expressions": [
+            "1080P",
+            "全高清",
+            "超清画质",
+            "高清推流",
+            "蓝光",
+            "画质拉满",
+            "细节要看得清",
+            "画面要透亮",
+            "千万别糊",
+            "绝不能有马赛克",
+            "必须给力点",
+            "高清晰度",
+            "画面高质感",
+            "顶格画质",
+            "特写清晰",
+            "画面通透",
+            "人像要细腻",
+            "大屏看清楚",
+            "字得看清楚",
+            "特写不糊",
+            "原画质感",
+            "线条分明"
+          ],
+          "tier": "good"
+        },
+        "720p": {
+          "good_expressions": [
+            "720P",
+            "高清",
+            "清晰点就行",
+            "普通高清",
+            "标清偏上",
+            "看得清人脸就行",
+            "正常画质",
+            "差不多清晰就行",
+            "保个基本画质",
+            "别太模糊",
+            "一般清楚就行",
+            "能认清人脸",
+            "糊弄不过去就行",
+            "正常看得过去",
+            "基本清爽就行",
+            "别太粗糙"
+          ],
+          "tier": "average"
+        },
+        "360p": {
+          "good_expressions": [
+            "360P",
+            "标清",
+            "省流量",
+            "能看就行",
+            "流畅画质",
+            "低画质保通",
+            "不用太清楚",
+            "保底画质",
+            "最低档位",
+            "凑合看就行",
+            "听个响看个影",
+            "省流保底"
+          ],
+          "tier": "poor"
+        }
+      },
+      "rtt": {
+        "30ms": {
+          "good_expressions": [
+            "30毫秒内",
+            "时延极低",
+            "超低时延",
+            "极速响应",
+            "秒级同步",
+            "不能有一点延迟",
+            "手速拉满",
+            "毫秒级响应",
+            "画音严格同步",
+            "指哪打哪",
+            "连招不拖沓",
+            "零延迟感",
+            "绝对不能卡"
+          ],
+          "tier": "top"
+        },
+        "50ms": {
+          "good_expressions": [
+            "50毫秒以内",
+            "别卡顿",
+            "千万别转圈",
+            "顺滑一点",
+            "低延迟",
+            "别掉链子",
+            "顺畅推流",
+            "别拖沓",
+            "网络一定要稳",
+            "画面不能卡",
+            "别卡帧",
+            "顺顺当当",
+            "千万别转圈圈",
+            "跟手就行",
+            "丝滑一点"
+          ],
+          "tier": "good"
+        },
+        "80ms": {
+          "good_expressions": [
+            "80毫秒以内",
+            "不卡就行",
+            "正常流畅",
+            "基本稳定",
+            "差不多顺畅",
+            "能连贯就行",
+            "别频繁掉线",
+            "凑合不卡就行",
+            "基本跟得上",
+            "别一顿一顿",
+            "正常顺溜"
+          ],
+          "tier": "average"
+        },
+        "100ms": {
+          "good_expressions": [
+            "100毫秒以内",
+            "能正常说话就行",
+            "延迟大点没关系",
+            "通话不中断就行",
+            "声音听得清就行",
+            "别断掉",
+            "声音对得上就行",
+            "能听清声就行",
+            "别断麦就行",
+            "对话连贯就行"
+          ],
+          "tier": "acceptable"
+        }
+      },
+      "services": {
+        "开直播": {
+          "general_aliases": [
+            "开直播",
+            "推流",
+            "开播",
+            "做直播",
+            "直播推流",
+            "现场开播"
+          ],
+          "archetype_aliases": {
+            "athlete_speaker": [
+              "巡讲推流",
+              "现场推流",
+              "开场推流",
+              "现场开播"
+            ],
+            "outdoor_streamer": [
+              "户外开播",
+              "上播",
+              "开麦推流",
+              "开播保障"
+            ],
+            "commercial": [
+              "产品宣讲推流",
+              "发布会推流",
+              "直播保障"
+            ]
+          }
+        },
+        "看直播": {
+          "general_aliases": [
+            "看直播",
+            "观赛",
+            "刷直播",
+            "进直播间"
+          ],
+          "archetype_aliases": {
+            "athlete_speaker": [
+              "赛事回放",
+              "观赛复盘",
+              "看录像回放"
+            ],
+            "outdoor_streamer": [
+              "看同行直播",
+              "查房",
+              "盯直播间"
+            ]
+          }
+        },
+        "视频通话": {
+          "general_aliases": [
+            "视频通话",
+            "打视频",
+            "连线",
+            "视频连麦",
+            "视频对讲"
+          ],
+          "archetype_aliases": {
+            "athlete_speaker": [
+              "跟领队碰头",
+              "团队连线",
+              "对流程视频",
+              "后勤连线"
+            ],
+            "business": [
+              "视频对齐",
+              "远程视频",
+              "线上连线"
+            ],
+            "life": [
+              "跟家里打视频",
+              "跟家人视频",
+              "视频报个平安"
+            ]
+          }
+        },
+        "会议": {
+          "general_aliases": [
+            "开会",
+            "进会议室",
+            "入会",
+            "线上会议"
+          ],
+          "archetype_aliases": {
+            "athlete_speaker": [
+              "组委会例会",
+              "宣讲复盘会",
+              "通气会"
+            ],
+            "business": [
+              "周例会",
+              "项目对齐会",
+              "客户沟通会"
+            ]
+          }
+        },
+        "短视频": {
+          "general_aliases": [
+            "看短视频",
+            "刷视频",
+            "短视频浏览",
+            "刷短剧"
+          ]
+        },
+        "游戏": {
+          "general_aliases": [
+            "打游戏",
+            "玩游戏",
+            "打把排位",
+            "开黑"
+          ]
+        },
+        "云游戏": {
+          "general_aliases": [
+            "玩云游戏",
+            "免下载游戏",
+            "云端游戏"
+          ]
+        }
+      },
+      "duration": {
+        "30min": [
+          "半小时",
+          "30分钟",
+          "一会儿",
+          "小半晌",
+          "一小会儿",
+          "抽空开会儿",
+          "短保一会儿"
+        ],
+        "60min": [
+          "一个小时",
+          "60分钟",
+          "1小时",
+          "一小时左右",
+          "一个钟头",
+          "整整一小时",
+          "保个一小时"
+        ],
+        "90min": [
+          "一个半小时",
+          "90分钟",
+          "一个半小时左右",
+          "一个半钟头",
+          "稍长一会儿"
+        ],
+        "120min": [
+          "两个小时",
+          "2小时",
+          "120分钟",
+          "两小时整",
+          "两个钟头",
+          "两钟头左右"
+        ],
+        "180min": [
+          "三个小时",
+          "3小时",
+          "180分钟",
+          "三小时整",
+          "三个钟头"
+        ]
+      }
+    }
+  },
+  "stats": {
+    "total_nodes": 140,
+    "total_edges": 284,
+    "nodes_by_type": {
+      "Source": 3,
+      "Scene": 10,
+      "NegAction": 3,
+      "Category": 8,
+      "Goal": 8,
+      "Metric": 35,
+      "Entity": 73
+    },
+    "edges_by_rel": {
+      "ALLOWS_SCENE": 27,
+      "EXCLUDES": 3,
+      "MEASURED_BY": 35,
+      "BELONGS_TO": 73,
+      "SUPPORTS_GOAL": 73,
+      "ROUTES_TO": 73
+    },
+    "total_aliases": 152
+  },
+  "nodes": [
+    {
+      "node_id": "src:UE",
+      "node_type": "Source",
+      "name": "UE",
+      "attrs": {
+        "cn": "终端用户请求"
+      }
+    },
+    {
+      "node_id": "src:AF",
+      "node_type": "Source",
+      "name": "AF",
+      "attrs": {
+        "cn": "应用功能网元请求"
+      }
+    },
+    {
+      "node_id": "src:NET",
+      "node_type": "Source",
+      "name": "网内",
+      "attrs": {
+        "cn": "网络内部策略请求"
+      }
+    },
+    {
+      "node_id": "scene:openlive_qos",
+      "node_type": "Scene",
+      "name": "直播推流保障",
+      "attrs": {
+        "business_id": "openlive",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range",
+          "location"
+        ],
+        "confusable_scenes": [
+          "scene:video_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:video_qos",
+      "node_type": "Scene",
+      "name": "视频点播保障",
+      "attrs": {
+        "business_id": "video",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range",
+          "location"
+        ],
+        "confusable_scenes": [
+          "scene:openlive_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:meeting_qos",
+      "node_type": "Scene",
+      "name": "视频会议保障",
+      "attrs": {
+        "business_id": "meeting",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range",
+          "location"
+        ],
+        "confusable_scenes": [
+          "scene:voip_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:game_qos",
+      "node_type": "Scene",
+      "name": "竞技手游保障",
+      "attrs": {
+        "business_id": "game",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range",
+          "location"
+        ],
+        "confusable_scenes": [
+          "scene:cloudgame_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:cloudgame_qos",
+      "node_type": "Scene",
+      "name": "云游戏串流保障",
+      "attrs": {
+        "business_id": "cloudgame",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range"
+        ],
+        "confusable_scenes": [
+          "scene:game_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:voip_qos",
+      "node_type": "Scene",
+      "name": "实时音视频通话保障",
+      "attrs": {
+        "business_id": "voip",
+        "required_slots": [
+          "entity",
+          "metric_or_goal"
+        ],
+        "optional_slots": [
+          "time_range"
+        ],
+        "confusable_scenes": [
+          "scene:meeting_qos"
+        ]
+      }
+    },
+    {
+      "node_id": "scene:download_qos",
+      "node_type": "Scene",
+      "name": "大文件传输保障",
+      "attrs": {
+        "business_id": "download",
+        "required_slots": [
+          "entity"
+        ],
+        "optional_slots": [
+          "time_range",
+          "metric_or_goal"
+        ],
+        "confusable_scenes": []
+      }
+    },
+    {
+      "node_id": "scene:browsing_qos",
+      "node_type": "Scene",
+      "name": "网页浏览保障",
+      "attrs": {
+        "business_id": "browsing",
+        "required_slots": [
+          "entity"
+        ],
+        "optional_slots": [
+          "time_range"
+        ],
+        "confusable_scenes": []
+      }
+    },
+    {
+      "node_id": "scene:throttle_policy",
+      "node_type": "Scene",
+      "name": "业务限速策略",
+      "attrs": {
+        "business_id": "policy",
+        "required_slots": [
+          "entity",
+          "action"
+        ],
+        "optional_slots": [
+          "time_range"
+        ],
+        "confusable_scenes": []
+      }
+    },
+    {
+      "node_id": "scene:downgrade_policy",
+      "node_type": "Scene",
+      "name": "画质降档策略",
+      "attrs": {
+        "business_id": "policy",
+        "required_slots": [
+          "entity",
+          "action"
+        ],
+        "optional_slots": [
+          "time_range"
+        ],
+        "confusable_scenes": []
+      }
+    },
+    {
+      "node_id": "neg:限速",
+      "node_type": "NegAction",
+      "name": "限速",
+      "attrs": {}
+    },
+    {
+      "node_id": "neg:降档",
+      "node_type": "NegAction",
+      "name": "降档",
+      "attrs": {}
+    },
+    {
+      "node_id": "neg:降画质",
+      "node_type": "NegAction",
+      "name": "降画质",
+      "attrs": {}
+    },
+    {
+      "node_id": "cat:openlive",
+      "node_type": "Category",
+      "name": "直播推流",
+      "attrs": {
+        "business_id": "openlive",
+        "traffic_dir": "uplink_dominant",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:openlive",
+      "node_type": "Goal",
+      "name": "直播推流体验保障",
+      "attrs": {
+        "business_id": "openlive",
+        "traffic_dir": "uplink_dominant"
+      }
+    },
+    {
+      "node_id": "metric:openlive:resolution",
+      "node_type": "Metric",
+      "name": "openlive.resolution",
+      "attrs": {
+        "metric_key": "resolution",
+        "required": true,
+        "allowed_values": [
+          480,
+          540,
+          720,
+          1080
+        ],
+        "unit": "p",
+        "synonyms": {
+          "1080p": {
+            "good_expressions": [
+              "1080P",
+              "全高清",
+              "超清画质",
+              "高清推流",
+              "蓝光",
+              "画质拉满",
+              "细节要看得清",
+              "画面要透亮",
+              "千万别糊",
+              "绝不能有马赛克",
+              "必须给力点",
+              "高清晰度",
+              "画面高质感",
+              "顶格画质",
+              "特写清晰",
+              "画面通透",
+              "人像要细腻",
+              "大屏看清楚",
+              "字得看清楚",
+              "特写不糊",
+              "原画质感",
+              "线条分明"
+            ],
+            "tier": "good"
+          },
+          "720p": {
+            "good_expressions": [
+              "720P",
+              "高清",
+              "清晰点就行",
+              "普通高清",
+              "标清偏上",
+              "看得清人脸就行",
+              "正常画质",
+              "差不多清晰就行",
+              "保个基本画质",
+              "别太模糊",
+              "一般清楚就行",
+              "能认清人脸",
+              "糊弄不过去就行",
+              "正常看得过去",
+              "基本清爽就行",
+              "别太粗糙"
+            ],
+            "tier": "average"
+          },
+          "360p": {
+            "good_expressions": [
+              "360P",
+              "标清",
+              "省流量",
+              "能看就行",
+              "流畅画质",
+              "低画质保通",
+              "不用太清楚",
+              "保底画质",
+              "最低档位",
+              "凑合看就行",
+              "听个响看个影",
+              "省流保底"
+            ],
+            "tier": "poor"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:openlive:rtt_ms",
+      "node_type": "Metric",
+      "name": "openlive.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 15,
+        "max_val": 300,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:openlive:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "openlive.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 6000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:openlive:loss_ratio",
+      "node_type": "Metric",
+      "name": "openlive.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:openlive:stall_ratio",
+      "node_type": "Metric",
+      "name": "openlive.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "cat:video",
+      "node_type": "Category",
+      "name": "视频点播",
+      "attrs": {
+        "business_id": "video",
+        "traffic_dir": "downlink_dominant",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:video",
+      "node_type": "Goal",
+      "name": "视频点播体验保障",
+      "attrs": {
+        "business_id": "video",
+        "traffic_dir": "downlink_dominant"
+      }
+    },
+    {
+      "node_id": "metric:video:resolution",
+      "node_type": "Metric",
+      "name": "video.resolution",
+      "attrs": {
+        "metric_key": "resolution",
+        "required": true,
+        "allowed_values": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ],
+        "unit": "p",
+        "synonyms": {
+          "1080p": {
+            "good_expressions": [
+              "1080P",
+              "全高清",
+              "超清画质",
+              "高清推流",
+              "蓝光",
+              "画质拉满",
+              "细节要看得清",
+              "画面要透亮",
+              "千万别糊",
+              "绝不能有马赛克",
+              "必须给力点",
+              "高清晰度",
+              "画面高质感",
+              "顶格画质",
+              "特写清晰",
+              "画面通透",
+              "人像要细腻",
+              "大屏看清楚",
+              "字得看清楚",
+              "特写不糊",
+              "原画质感",
+              "线条分明"
+            ],
+            "tier": "good"
+          },
+          "720p": {
+            "good_expressions": [
+              "720P",
+              "高清",
+              "清晰点就行",
+              "普通高清",
+              "标清偏上",
+              "看得清人脸就行",
+              "正常画质",
+              "差不多清晰就行",
+              "保个基本画质",
+              "别太模糊",
+              "一般清楚就行",
+              "能认清人脸",
+              "糊弄不过去就行",
+              "正常看得过去",
+              "基本清爽就行",
+              "别太粗糙"
+            ],
+            "tier": "average"
+          },
+          "360p": {
+            "good_expressions": [
+              "360P",
+              "标清",
+              "省流量",
+              "能看就行",
+              "流畅画质",
+              "低画质保通",
+              "不用太清楚",
+              "保底画质",
+              "最低档位",
+              "凑合看就行",
+              "听个响看个影",
+              "省流保底"
+            ],
+            "tier": "poor"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:video:rtt_ms",
+      "node_type": "Metric",
+      "name": "video.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 20,
+        "max_val": 500,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:video:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "video.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 16000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:video:loss_ratio",
+      "node_type": "Metric",
+      "name": "video.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:video:stall_ratio",
+      "node_type": "Metric",
+      "name": "video.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "metric:video:buffer_ms",
+      "node_type": "Metric",
+      "name": "video.buffer_ms",
+      "attrs": {
+        "metric_key": "buffer_ms",
+        "required": false,
+        "min_val": 100,
+        "max_val": 10000,
+        "unit": "ms"
+      }
+    },
+    {
+      "node_id": "cat:cloudgame",
+      "node_type": "Category",
+      "name": "云游戏",
+      "attrs": {
+        "business_id": "cloudgame",
+        "traffic_dir": "downlink_dominant",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:cloudgame",
+      "node_type": "Goal",
+      "name": "云游戏体验保障",
+      "attrs": {
+        "business_id": "cloudgame",
+        "traffic_dir": "downlink_dominant"
+      }
+    },
+    {
+      "node_id": "metric:cloudgame:resolution",
+      "node_type": "Metric",
+      "name": "cloudgame.resolution",
+      "attrs": {
+        "metric_key": "resolution",
+        "required": true,
+        "allowed_values": [
+          480,
+          540,
+          720,
+          1080
+        ],
+        "unit": "p",
+        "synonyms": {
+          "1080p": {
+            "good_expressions": [
+              "1080P",
+              "全高清",
+              "超清画质",
+              "高清推流",
+              "蓝光",
+              "画质拉满",
+              "细节要看得清",
+              "画面要透亮",
+              "千万别糊",
+              "绝不能有马赛克",
+              "必须给力点",
+              "高清晰度",
+              "画面高质感",
+              "顶格画质",
+              "特写清晰",
+              "画面通透",
+              "人像要细腻",
+              "大屏看清楚",
+              "字得看清楚",
+              "特写不糊",
+              "原画质感",
+              "线条分明"
+            ],
+            "tier": "good"
+          },
+          "720p": {
+            "good_expressions": [
+              "720P",
+              "高清",
+              "清晰点就行",
+              "普通高清",
+              "标清偏上",
+              "看得清人脸就行",
+              "正常画质",
+              "差不多清晰就行",
+              "保个基本画质",
+              "别太模糊",
+              "一般清楚就行",
+              "能认清人脸",
+              "糊弄不过去就行",
+              "正常看得过去",
+              "基本清爽就行",
+              "别太粗糙"
+            ],
+            "tier": "average"
+          },
+          "360p": {
+            "good_expressions": [
+              "360P",
+              "标清",
+              "省流量",
+              "能看就行",
+              "流畅画质",
+              "低画质保通",
+              "不用太清楚",
+              "保底画质",
+              "最低档位",
+              "凑合看就行",
+              "听个响看个影",
+              "省流保底"
+            ],
+            "tier": "poor"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:cloudgame:rtt_ms",
+      "node_type": "Metric",
+      "name": "cloudgame.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 15,
+        "max_val": 300,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:cloudgame:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "cloudgame.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 20000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:cloudgame:loss_ratio",
+      "node_type": "Metric",
+      "name": "cloudgame.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:cloudgame:stall_ratio",
+      "node_type": "Metric",
+      "name": "cloudgame.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "cat:meeting",
+      "node_type": "Category",
+      "name": "视频会议",
+      "attrs": {
+        "business_id": "meeting",
+        "traffic_dir": "balanced",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:meeting",
+      "node_type": "Goal",
+      "name": "视频会议体验保障",
+      "attrs": {
+        "business_id": "meeting",
+        "traffic_dir": "balanced"
+      }
+    },
+    {
+      "node_id": "metric:meeting:resolution",
+      "node_type": "Metric",
+      "name": "meeting.resolution",
+      "attrs": {
+        "metric_key": "resolution",
+        "required": true,
+        "allowed_values": [
+          270,
+          360,
+          720
+        ],
+        "unit": "p",
+        "synonyms": {
+          "1080p": {
+            "good_expressions": [
+              "1080P",
+              "全高清",
+              "超清画质",
+              "高清推流",
+              "蓝光",
+              "画质拉满",
+              "细节要看得清",
+              "画面要透亮",
+              "千万别糊",
+              "绝不能有马赛克",
+              "必须给力点",
+              "高清晰度",
+              "画面高质感",
+              "顶格画质",
+              "特写清晰",
+              "画面通透",
+              "人像要细腻",
+              "大屏看清楚",
+              "字得看清楚",
+              "特写不糊",
+              "原画质感",
+              "线条分明"
+            ],
+            "tier": "good"
+          },
+          "720p": {
+            "good_expressions": [
+              "720P",
+              "高清",
+              "清晰点就行",
+              "普通高清",
+              "标清偏上",
+              "看得清人脸就行",
+              "正常画质",
+              "差不多清晰就行",
+              "保个基本画质",
+              "别太模糊",
+              "一般清楚就行",
+              "能认清人脸",
+              "糊弄不过去就行",
+              "正常看得过去",
+              "基本清爽就行",
+              "别太粗糙"
+            ],
+            "tier": "average"
+          },
+          "360p": {
+            "good_expressions": [
+              "360P",
+              "标清",
+              "省流量",
+              "能看就行",
+              "流畅画质",
+              "低画质保通",
+              "不用太清楚",
+              "保底画质",
+              "最低档位",
+              "凑合看就行",
+              "听个响看个影",
+              "省流保底"
+            ],
+            "tier": "poor"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:meeting:rtt_ms",
+      "node_type": "Metric",
+      "name": "meeting.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 20,
+        "max_val": 300,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:meeting:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "meeting.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 6000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:meeting:loss_ratio",
+      "node_type": "Metric",
+      "name": "meeting.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:meeting:stall_ratio",
+      "node_type": "Metric",
+      "name": "meeting.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "cat:game",
+      "node_type": "Category",
+      "name": "竞技手游",
+      "attrs": {
+        "business_id": "game",
+        "traffic_dir": "balanced",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:game",
+      "node_type": "Goal",
+      "name": "竞技手游体验保障",
+      "attrs": {
+        "business_id": "game",
+        "traffic_dir": "balanced"
+      }
+    },
+    {
+      "node_id": "metric:game:rtt_ms",
+      "node_type": "Metric",
+      "name": "game.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 15,
+        "max_val": 460,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:game:loss_ratio",
+      "node_type": "Metric",
+      "name": "game.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": true,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:game:jitter_ms",
+      "node_type": "Metric",
+      "name": "game.jitter_ms",
+      "attrs": {
+        "metric_key": "jitter_ms",
+        "required": false,
+        "min_val": 0,
+        "max_val": 50,
+        "unit": "ms"
+      }
+    },
+    {
+      "node_id": "metric:game:stall_ratio",
+      "node_type": "Metric",
+      "name": "game.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "cat:voip",
+      "node_type": "Category",
+      "name": "实时音视频通话",
+      "attrs": {
+        "business_id": "voip",
+        "traffic_dir": "balanced",
+        "is_key_business": true
+      }
+    },
+    {
+      "node_id": "goal:voip",
+      "node_type": "Goal",
+      "name": "实时音视频通话体验保障",
+      "attrs": {
+        "business_id": "voip",
+        "traffic_dir": "balanced"
+      }
+    },
+    {
+      "node_id": "metric:voip:resolution",
+      "node_type": "Metric",
+      "name": "voip.resolution",
+      "attrs": {
+        "metric_key": "resolution",
+        "required": true,
+        "allowed_values": [
+          270,
+          360,
+          720
+        ],
+        "unit": "p",
+        "synonyms": {
+          "1080p": {
+            "good_expressions": [
+              "1080P",
+              "全高清",
+              "超清画质",
+              "高清推流",
+              "蓝光",
+              "画质拉满",
+              "细节要看得清",
+              "画面要透亮",
+              "千万别糊",
+              "绝不能有马赛克",
+              "必须给力点",
+              "高清晰度",
+              "画面高质感",
+              "顶格画质",
+              "特写清晰",
+              "画面通透",
+              "人像要细腻",
+              "大屏看清楚",
+              "字得看清楚",
+              "特写不糊",
+              "原画质感",
+              "线条分明"
+            ],
+            "tier": "good"
+          },
+          "720p": {
+            "good_expressions": [
+              "720P",
+              "高清",
+              "清晰点就行",
+              "普通高清",
+              "标清偏上",
+              "看得清人脸就行",
+              "正常画质",
+              "差不多清晰就行",
+              "保个基本画质",
+              "别太模糊",
+              "一般清楚就行",
+              "能认清人脸",
+              "糊弄不过去就行",
+              "正常看得过去",
+              "基本清爽就行",
+              "别太粗糙"
+            ],
+            "tier": "average"
+          },
+          "360p": {
+            "good_expressions": [
+              "360P",
+              "标清",
+              "省流量",
+              "能看就行",
+              "流畅画质",
+              "低画质保通",
+              "不用太清楚",
+              "保底画质",
+              "最低档位",
+              "凑合看就行",
+              "听个响看个影",
+              "省流保底"
+            ],
+            "tier": "poor"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:voip:rtt_ms",
+      "node_type": "Metric",
+      "name": "voip.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 20,
+        "max_val": 300,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:voip:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "voip.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 6000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:voip:loss_ratio",
+      "node_type": "Metric",
+      "name": "voip.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "metric:voip:stall_ratio",
+      "node_type": "Metric",
+      "name": "voip.stall_ratio",
+      "attrs": {
+        "metric_key": "stall_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 1.0
+      }
+    },
+    {
+      "node_id": "cat:browsing",
+      "node_type": "Category",
+      "name": "网页浏览",
+      "attrs": {
+        "business_id": "browsing",
+        "traffic_dir": "downlink_dominant",
+        "is_key_business": false
+      }
+    },
+    {
+      "node_id": "goal:browsing",
+      "node_type": "Goal",
+      "name": "网页浏览体验保障",
+      "attrs": {
+        "business_id": "browsing",
+        "traffic_dir": "downlink_dominant"
+      }
+    },
+    {
+      "node_id": "metric:browsing:rtt_ms",
+      "node_type": "Metric",
+      "name": "browsing.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": true,
+        "min_val": 20,
+        "max_val": 500,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:browsing:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "browsing.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": false,
+        "min_val": 0,
+        "max_val": 10000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "cat:download",
+      "node_type": "Category",
+      "name": "大文件传输",
+      "attrs": {
+        "business_id": "download",
+        "traffic_dir": "uplink_or_downlink",
+        "is_key_business": false
+      }
+    },
+    {
+      "node_id": "goal:download",
+      "node_type": "Goal",
+      "name": "大文件传输体验保障",
+      "attrs": {
+        "business_id": "download",
+        "traffic_dir": "uplink_or_downlink"
+      }
+    },
+    {
+      "node_id": "metric:download:bitrate_kbps",
+      "node_type": "Metric",
+      "name": "download.bitrate_kbps",
+      "attrs": {
+        "metric_key": "bitrate_kbps",
+        "required": true,
+        "min_val": 0,
+        "max_val": 40000,
+        "unit": "kbps"
+      }
+    },
+    {
+      "node_id": "metric:download:rtt_ms",
+      "node_type": "Metric",
+      "name": "download.rtt_ms",
+      "attrs": {
+        "metric_key": "rtt_ms",
+        "required": false,
+        "min_val": 30,
+        "max_val": 500,
+        "unit": "ms",
+        "synonyms": {
+          "30ms": {
+            "good_expressions": [
+              "30毫秒内",
+              "时延极低",
+              "超低时延",
+              "极速响应",
+              "秒级同步",
+              "不能有一点延迟",
+              "手速拉满",
+              "毫秒级响应",
+              "画音严格同步",
+              "指哪打哪",
+              "连招不拖沓",
+              "零延迟感",
+              "绝对不能卡"
+            ],
+            "tier": "top"
+          },
+          "50ms": {
+            "good_expressions": [
+              "50毫秒以内",
+              "别卡顿",
+              "千万别转圈",
+              "顺滑一点",
+              "低延迟",
+              "别掉链子",
+              "顺畅推流",
+              "别拖沓",
+              "网络一定要稳",
+              "画面不能卡",
+              "别卡帧",
+              "顺顺当当",
+              "千万别转圈圈",
+              "跟手就行",
+              "丝滑一点"
+            ],
+            "tier": "good"
+          },
+          "80ms": {
+            "good_expressions": [
+              "80毫秒以内",
+              "不卡就行",
+              "正常流畅",
+              "基本稳定",
+              "差不多顺畅",
+              "能连贯就行",
+              "别频繁掉线",
+              "凑合不卡就行",
+              "基本跟得上",
+              "别一顿一顿",
+              "正常顺溜"
+            ],
+            "tier": "average"
+          },
+          "100ms": {
+            "good_expressions": [
+              "100毫秒以内",
+              "能正常说话就行",
+              "延迟大点没关系",
+              "通话不中断就行",
+              "声音听得清就行",
+              "别断掉",
+              "声音对得上就行",
+              "能听清声就行",
+              "别断麦就行",
+              "对话连贯就行"
+            ],
+            "tier": "acceptable"
+          }
+        }
+      }
+    },
+    {
+      "node_id": "metric:download:loss_ratio",
+      "node_type": "Metric",
+      "name": "download.loss_ratio",
+      "attrs": {
+        "metric_key": "loss_ratio",
+        "required": false,
+        "min_val": 0.0,
+        "max_val": 0.05
+      }
+    },
+    {
+      "node_id": "ent:FaceTime:视频通话",
+      "node_type": "Entity",
+      "name": "FaceTime·视频通话",
+      "attrs": {
+        "app": "FaceTime",
+        "sub_service": "视频通话",
+        "business_id": "voip",
+        "aliases": [
+          "facetime",
+          "ft"
+        ],
+        "resolutions": [
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:QQ:视频通话",
+      "node_type": "Entity",
+      "name": "QQ·视频通话",
+      "attrs": {
+        "app": "QQ",
+        "sub_service": "视频通话",
+        "business_id": "voip",
+        "aliases": [
+          "qq"
+        ],
+        "resolutions": [
+          360
+        ]
+      }
+    },
+    {
+      "node_id": "ent:Telegram:视频通话",
+      "node_type": "Entity",
+      "name": "Telegram·视频通话",
+      "attrs": {
+        "app": "Telegram",
+        "sub_service": "视频通话",
+        "business_id": "voip",
+        "aliases": [
+          "telegram",
+          "tg",
+          "电报"
+        ],
+        "resolutions": [
+          360,
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:YY:开直播",
+      "node_type": "Entity",
+      "name": "YY·开直播",
+      "attrs": {
+        "app": "YY",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "yy",
+          "yy直播",
+          "yy语音",
+          "yy频道"
+        ],
+        "resolutions": [
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:YY:看直播",
+      "node_type": "Entity",
+      "name": "YY·看直播",
+      "attrs": {
+        "app": "YY",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "yy",
+          "yy直播",
+          "yy语音",
+          "yy频道"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:三角洲:游戏",
+      "node_type": "Entity",
+      "name": "三角洲·游戏",
+      "attrs": {
+        "app": "三角洲",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "sanjiaozhou",
+          "三角",
+          "三角洲",
+          "三角洲行动",
+          "玩洲"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:云视讯:会议",
+      "node_type": "Entity",
+      "name": "云视讯·会议",
+      "attrs": {
+        "app": "云视讯",
+        "sub_service": "会议",
+        "business_id": "meeting",
+        "aliases": [
+          "yunshixun",
+          "云会",
+          "云视讯",
+          "云视频"
+        ],
+        "resolutions": [
+          360
+        ]
+      }
+    },
+    {
+      "node_id": "ent:今日头条:短视频",
+      "node_type": "Entity",
+      "name": "今日头条·短视频",
+      "attrs": {
+        "app": "今日头条",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "jinritoutiao",
+          "今日",
+          "今日头条",
+          "头条"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:优酷:视频",
+      "node_type": "Entity",
+      "name": "优酷·视频",
+      "attrs": {
+        "app": "优酷",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "youku",
+          "优酷",
+          "优酷视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:原神:游戏",
+      "node_type": "Entity",
+      "name": "原神·游戏",
+      "attrs": {
+        "app": "原神",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "genshin",
+          "yuanshen",
+          "原神",
+          "原神米游",
+          "打原"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:和平精英:游戏",
+      "node_type": "Entity",
+      "name": "和平精英·游戏",
+      "attrs": {
+        "app": "和平精英",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "hepingjingying",
+          "和平",
+          "和平精英",
+          "和平行动"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:咪咕:视频",
+      "node_type": "Entity",
+      "name": "咪咕·视频",
+      "attrs": {
+        "app": "咪咕",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "migu",
+          "咪咕",
+          "咪咕影视",
+          "咪咕视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:咪咕快游:云游戏",
+      "node_type": "Entity",
+      "name": "咪咕快游·云游戏",
+      "attrs": {
+        "app": "咪咕快游",
+        "sub_service": "云游戏",
+        "business_id": "cloudgame",
+        "aliases": [
+          "migukuaiyou",
+          "咪咕快游",
+          "咪咕游戏"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:哔哩哔哩:开直播",
+      "node_type": "Entity",
+      "name": "哔哩哔哩·开直播",
+      "attrs": {
+        "app": "哔哩哔哩",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "B站",
+          "bilibili",
+          "b站",
+          "哔哩哔哩",
+          "哔站",
+          "小破站",
+          "阿b"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:哔哩哔哩:看直播",
+      "node_type": "Entity",
+      "name": "哔哩哔哩·看直播",
+      "attrs": {
+        "app": "哔哩哔哩",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "B站",
+          "bilibili",
+          "b站",
+          "哔哩哔哩",
+          "哔站",
+          "小破站",
+          "阿b"
+        ],
+        "resolutions": [
+          540
+        ]
+      }
+    },
+    {
+      "node_id": "ent:哔哩哔哩:视频",
+      "node_type": "Entity",
+      "name": "哔哩哔哩·视频",
+      "attrs": {
+        "app": "哔哩哔哩",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "B站",
+          "bilibili",
+          "b站",
+          "哔哩哔哩",
+          "哔站",
+          "小破站",
+          "阿b"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:好看视频:短视频",
+      "node_type": "Entity",
+      "name": "好看视频·短视频",
+      "attrs": {
+        "app": "好看视频",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "haokan",
+          "好看",
+          "好看短视频",
+          "好看视频"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:小红书:开直播",
+      "node_type": "Entity",
+      "name": "小红书·开直播",
+      "attrs": {
+        "app": "小红书",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "xhs",
+          "xiaohongshu",
+          "小红书",
+          "红薯"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:小红书:看直播",
+      "node_type": "Entity",
+      "name": "小红书·看直播",
+      "attrs": {
+        "app": "小红书",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "xhs",
+          "xiaohongshu",
+          "小红书",
+          "红薯"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:小红书:短视频",
+      "node_type": "Entity",
+      "name": "小红书·短视频",
+      "attrs": {
+        "app": "小红书",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "xhs",
+          "xiaohongshu",
+          "小红书",
+          "红薯"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微信:开直播",
+      "node_type": "Entity",
+      "name": "微信·开直播",
+      "attrs": {
+        "app": "微信",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "wechat",
+          "weixin",
+          "wx",
+          "微信",
+          "微信号"
+        ],
+        "resolutions": [
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微信:看直播",
+      "node_type": "Entity",
+      "name": "微信·看直播",
+      "attrs": {
+        "app": "微信",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "wechat",
+          "weixin",
+          "wx",
+          "微信",
+          "微信号"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微信:短视频",
+      "node_type": "Entity",
+      "name": "微信·短视频",
+      "attrs": {
+        "app": "微信",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "wechat",
+          "weixin",
+          "wx",
+          "微信",
+          "微信号"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微信:视频通话",
+      "node_type": "Entity",
+      "name": "微信·视频通话",
+      "attrs": {
+        "app": "微信",
+        "sub_service": "视频通话",
+        "business_id": "voip",
+        "aliases": [
+          "wechat",
+          "weixin",
+          "wx",
+          "微信",
+          "微信号"
+        ],
+        "resolutions": [
+          360
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微视:短视频",
+      "node_type": "Entity",
+      "name": "微视·短视频",
+      "attrs": {
+        "app": "微视",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "weishi",
+          "微视",
+          "腾讯微视"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:快手:开直播",
+      "node_type": "Entity",
+      "name": "快手·开直播",
+      "attrs": {
+        "app": "快手",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "kuaishou",
+          "快手",
+          "快手视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:快手:看直播",
+      "node_type": "Entity",
+      "name": "快手·看直播",
+      "attrs": {
+        "app": "快手",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "kuaishou",
+          "快手",
+          "快手视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:快手:短视频",
+      "node_type": "Entity",
+      "name": "快手·短视频",
+      "attrs": {
+        "app": "快手",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "kuaishou",
+          "快手",
+          "快手视频"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:抖音:开直播",
+      "node_type": "Entity",
+      "name": "抖音·开直播",
+      "attrs": {
+        "app": "抖音",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "DY",
+          "douyin",
+          "dy",
+          "刷抖音",
+          "抖音",
+          "阿抖"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:抖音:看直播",
+      "node_type": "Entity",
+      "name": "抖音·看直播",
+      "attrs": {
+        "app": "抖音",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "DY",
+          "douyin",
+          "dy",
+          "刷抖音",
+          "抖音",
+          "阿抖"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:抖音:短视频",
+      "node_type": "Entity",
+      "name": "抖音·短视频",
+      "attrs": {
+        "app": "抖音",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "DY",
+          "douyin",
+          "dy",
+          "刷抖音",
+          "抖音",
+          "阿抖"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:拼多多:开直播",
+      "node_type": "Entity",
+      "name": "拼多多·开直播",
+      "attrs": {
+        "app": "拼多多",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "PDD",
+          "pdd",
+          "pinduoduo",
+          "拼多多"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:拼多多:看直播",
+      "node_type": "Entity",
+      "name": "拼多多·看直播",
+      "attrs": {
+        "app": "拼多多",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "PDD",
+          "pdd",
+          "pinduoduo",
+          "拼多多"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:斗鱼直播:开直播",
+      "node_type": "Entity",
+      "name": "斗鱼直播·开直播",
+      "attrs": {
+        "app": "斗鱼直播",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "douyu",
+          "斗鱼",
+          "斗鱼直播"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:斗鱼直播:看直播",
+      "node_type": "Entity",
+      "name": "斗鱼直播·看直播",
+      "attrs": {
+        "app": "斗鱼直播",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "douyu",
+          "斗鱼",
+          "斗鱼直播"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:暗区突围:游戏",
+      "node_type": "Entity",
+      "name": "暗区突围·游戏",
+      "attrs": {
+        "app": "暗区突围",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "anqutuwei",
+          "暗区",
+          "暗区突围",
+          "暗区行动"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:淘宝:看直播",
+      "node_type": "Entity",
+      "name": "淘宝·看直播",
+      "attrs": {
+        "app": "淘宝",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "taobao",
+          "淘宝"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:淘宝:短视频",
+      "node_type": "Entity",
+      "name": "淘宝·短视频",
+      "attrs": {
+        "app": "淘宝",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "taobao",
+          "淘宝"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:淘宝主播:开直播",
+      "node_type": "Entity",
+      "name": "淘宝主播·开直播",
+      "attrs": {
+        "app": "淘宝主播",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "taobaozhubo",
+          "淘宝主播",
+          "淘宝直播"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:火山视频:短视频",
+      "node_type": "Entity",
+      "name": "火山视频·短视频",
+      "attrs": {
+        "app": "火山视频",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "huoshan",
+          "火山",
+          "火山小视频",
+          "火山视频"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:爱奇艺:看直播",
+      "node_type": "Entity",
+      "name": "爱奇艺·看直播",
+      "attrs": {
+        "app": "爱奇艺",
+        "sub_service": "看直播",
+        "business_id": "video",
+        "aliases": [
+          "iqiyi",
+          "奇艺",
+          "爱奇艺",
+          "爱奇艺视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:爱奇艺:视频",
+      "node_type": "Entity",
+      "name": "爱奇艺·视频",
+      "attrs": {
+        "app": "爱奇艺",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "iqiyi",
+          "奇艺",
+          "爱奇艺",
+          "爱奇艺视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:王者荣耀:游戏",
+      "node_type": "Entity",
+      "name": "王者荣耀·游戏",
+      "attrs": {
+        "app": "王者荣耀",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "wangzherongyao",
+          "wzry",
+          "农药",
+          "打农",
+          "王者",
+          "王者荣耀"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:穿越火线:游戏",
+      "node_type": "Entity",
+      "name": "穿越火线·游戏",
+      "attrs": {
+        "app": "穿越火线",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "chuanyuehuoxian",
+          "crossfire",
+          "cs",
+          "csgo",
+          "穿越火线"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:红果短剧:短视频",
+      "node_type": "Entity",
+      "name": "红果短剧·短视频",
+      "attrs": {
+        "app": "红果短剧",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "hongguo",
+          "红果",
+          "红果剧",
+          "红果短剧"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:绝地求生:游戏",
+      "node_type": "Entity",
+      "name": "绝地求生·游戏",
+      "attrs": {
+        "app": "绝地求生",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "pubg",
+          "吃鸡",
+          "大逃杀",
+          "绝地求生"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:网易云游戏:云游戏",
+      "node_type": "Entity",
+      "name": "网易云游戏·云游戏",
+      "attrs": {
+        "app": "网易云游戏",
+        "sub_service": "云游戏",
+        "business_id": "cloudgame",
+        "aliases": [
+          "wangyiyunyou",
+          "网易云游",
+          "网易云游戏",
+          "网易游戏"
+        ],
+        "resolutions": [
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:腾讯会议:会议",
+      "node_type": "Entity",
+      "name": "腾讯会议·会议",
+      "attrs": {
+        "app": "腾讯会议",
+        "sub_service": "会议",
+        "business_id": "meeting",
+        "aliases": [
+          "tencentmeeting",
+          "会议通",
+          "腾会",
+          "腾讯会议"
+        ],
+        "resolutions": [
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:腾讯视频:视频",
+      "node_type": "Entity",
+      "name": "腾讯视频·视频",
+      "attrs": {
+        "app": "腾讯视频",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "tencentvideo",
+          "腾讯",
+          "腾讯视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:芒果TV:视频",
+      "node_type": "Entity",
+      "name": "芒果TV·视频",
+      "attrs": {
+        "app": "芒果TV",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "mango",
+          "芒果",
+          "芒果tv",
+          "芒果视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:英雄联盟手游:游戏",
+      "node_type": "Entity",
+      "name": "英雄联盟手游·游戏",
+      "attrs": {
+        "app": "英雄联盟手游",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "lol",
+          "yingxionglianmeng",
+          "打撸",
+          "英雄",
+          "英雄联盟",
+          "英雄联盟手游"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:虎牙:开直播",
+      "node_type": "Entity",
+      "name": "虎牙·开直播",
+      "attrs": {
+        "app": "虎牙",
+        "sub_service": "开直播",
+        "business_id": "openlive",
+        "aliases": [
+          "huyazhibo",
+          "虎牙",
+          "虎牙直播"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:蛋仔派对:游戏",
+      "node_type": "Entity",
+      "name": "蛋仔派对·游戏",
+      "attrs": {
+        "app": "蛋仔派对",
+        "sub_service": "游戏",
+        "business_id": "game",
+        "aliases": [
+          "danzaipaidui",
+          "蛋仔",
+          "蛋仔派对"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:西瓜视频:短视频",
+      "node_type": "Entity",
+      "name": "西瓜视频·短视频",
+      "attrs": {
+        "app": "西瓜视频",
+        "sub_service": "短视频",
+        "business_id": "video",
+        "aliases": [
+          "xigua",
+          "西瓜",
+          "西瓜视频"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:西瓜视频:视频",
+      "node_type": "Entity",
+      "name": "西瓜视频·视频",
+      "attrs": {
+        "app": "西瓜视频",
+        "sub_service": "视频",
+        "business_id": "video",
+        "aliases": [
+          "xigua",
+          "西瓜",
+          "西瓜视频"
+        ],
+        "resolutions": [
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:钉钉:会议",
+      "node_type": "Entity",
+      "name": "钉钉·会议",
+      "attrs": {
+        "app": "钉钉",
+        "sub_service": "会议",
+        "business_id": "meeting",
+        "aliases": [
+          "dingding",
+          "dingtalk",
+          "钉钉"
+        ],
+        "resolutions": [
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:飞书:会议",
+      "node_type": "Entity",
+      "name": "飞书·会议",
+      "attrs": {
+        "app": "飞书",
+        "sub_service": "会议",
+        "business_id": "meeting",
+        "aliases": [
+          "feishu",
+          "lark",
+          "飞书"
+        ],
+        "resolutions": [
+          360
+        ]
+      }
+    },
+    {
+      "node_id": "ent:腾讯会议:视频会议",
+      "node_type": "Entity",
+      "name": "腾讯会议·视频会议",
+      "attrs": {
+        "app": "腾讯会议",
+        "sub_service": "视频会议",
+        "business_id": "meeting",
+        "aliases": [
+          "tencentmeeting",
+          "会议通",
+          "腾会",
+          "腾讯会议"
+        ],
+        "resolutions": [
+          270,
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:腾讯会议:屏幕共享汇报",
+      "node_type": "Entity",
+      "name": "腾讯会议·屏幕共享汇报",
+      "attrs": {
+        "app": "腾讯会议",
+        "sub_service": "屏幕共享汇报",
+        "business_id": "meeting",
+        "aliases": [
+          "tencentmeeting",
+          "会议通",
+          "腾会",
+          "腾讯会议"
+        ],
+        "resolutions": [
+          270,
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:钉钉:视频会议",
+      "node_type": "Entity",
+      "name": "钉钉·视频会议",
+      "attrs": {
+        "app": "钉钉",
+        "sub_service": "视频会议",
+        "business_id": "meeting",
+        "aliases": [
+          "dingding",
+          "dingtalk",
+          "钉钉"
+        ],
+        "resolutions": [
+          270,
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:钉钉:远程协作会议",
+      "node_type": "Entity",
+      "name": "钉钉·远程协作会议",
+      "attrs": {
+        "app": "钉钉",
+        "sub_service": "远程协作会议",
+        "business_id": "meeting",
+        "aliases": [
+          "dingding",
+          "dingtalk",
+          "钉钉"
+        ],
+        "resolutions": [
+          270,
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:优酷:视频点播",
+      "node_type": "Entity",
+      "name": "优酷·视频点播",
+      "attrs": {
+        "app": "优酷",
+        "sub_service": "视频点播",
+        "business_id": "video",
+        "aliases": [
+          "youku",
+          "优酷",
+          "优酷视频"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:B站:视频点播",
+      "node_type": "Entity",
+      "name": "B站·视频点播",
+      "attrs": {
+        "app": "B站",
+        "sub_service": "视频点播",
+        "business_id": "video",
+        "aliases": [
+          "B站",
+          "bilibili",
+          "b站",
+          "哔哩哔哩",
+          "哔站",
+          "小破站",
+          "阿b"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:B站:番剧高清观看",
+      "node_type": "Entity",
+      "name": "B站·番剧高清观看",
+      "attrs": {
+        "app": "B站",
+        "sub_service": "番剧高清观看",
+        "business_id": "video",
+        "aliases": [
+          "B站",
+          "bilibili",
+          "b站",
+          "哔哩哔哩",
+          "哔站",
+          "小破站",
+          "阿b"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:抖音:开直播推流",
+      "node_type": "Entity",
+      "name": "抖音·开直播推流",
+      "attrs": {
+        "app": "抖音",
+        "sub_service": "开直播推流",
+        "business_id": "openlive",
+        "aliases": [
+          "DY",
+          "douyin",
+          "dy",
+          "刷抖音",
+          "抖音",
+          "阿抖"
+        ],
+        "resolutions": [
+          480,
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:抖音:观看直播",
+      "node_type": "Entity",
+      "name": "抖音·观看直播",
+      "attrs": {
+        "app": "抖音",
+        "sub_service": "观看直播",
+        "business_id": "video",
+        "aliases": [
+          "DY",
+          "douyin",
+          "dy",
+          "刷抖音",
+          "抖音",
+          "阿抖"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:虎牙直播:开直播推流",
+      "node_type": "Entity",
+      "name": "虎牙直播·开直播推流",
+      "attrs": {
+        "app": "虎牙直播",
+        "sub_service": "开直播推流",
+        "business_id": "openlive",
+        "aliases": [
+          "huyazhibo",
+          "虎牙",
+          "虎牙直播"
+        ],
+        "resolutions": [
+          480,
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:虎牙直播:观看直播",
+      "node_type": "Entity",
+      "name": "虎牙直播·观看直播",
+      "attrs": {
+        "app": "虎牙直播",
+        "sub_service": "观看直播",
+        "business_id": "video",
+        "aliases": [
+          "huyazhibo",
+          "虎牙",
+          "虎牙直播"
+        ],
+        "resolutions": [
+          360,
+          480,
+          540,
+          720,
+          1080,
+          2160
+        ]
+      }
+    },
+    {
+      "node_id": "ent:王者荣耀:竞技手游",
+      "node_type": "Entity",
+      "name": "王者荣耀·竞技手游",
+      "attrs": {
+        "app": "王者荣耀",
+        "sub_service": "竞技手游",
+        "business_id": "game",
+        "aliases": [
+          "wangzherongyao",
+          "wzry",
+          "农药",
+          "打农",
+          "王者",
+          "王者荣耀"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:三角洲行动:竞技手游",
+      "node_type": "Entity",
+      "name": "三角洲行动·竞技手游",
+      "attrs": {
+        "app": "三角洲行动",
+        "sub_service": "竞技手游",
+        "business_id": "game",
+        "aliases": [
+          "sanjiaozhou",
+          "三角",
+          "三角洲",
+          "三角洲行动",
+          "玩洲"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "node_id": "ent:腾讯START云游戏:云游戏串流",
+      "node_type": "Entity",
+      "name": "腾讯START云游戏·云游戏串流",
+      "attrs": {
+        "app": "腾讯START云游戏",
+        "sub_service": "云游戏串流",
+        "business_id": "cloudgame",
+        "aliases": [
+          "腾讯START云游戏"
+        ],
+        "resolutions": [
+          480,
+          540,
+          720,
+          1080
+        ]
+      }
+    },
+    {
+      "node_id": "ent:微信:语音通话",
+      "node_type": "Entity",
+      "name": "微信·语音通话",
+      "attrs": {
+        "app": "微信",
+        "sub_service": "语音通话",
+        "business_id": "voip",
+        "aliases": [
+          "wechat",
+          "weixin",
+          "wx",
+          "微信",
+          "微信号"
+        ],
+        "resolutions": [
+          270,
+          360,
+          720
+        ]
+      }
+    },
+    {
+      "node_id": "ent:百度网盘:大文件传输",
+      "node_type": "Entity",
+      "name": "百度网盘·大文件传输",
+      "attrs": {
+        "app": "百度网盘",
+        "sub_service": "大文件传输",
+        "business_id": "download",
+        "aliases": [
+          "百度网盘"
+        ],
+        "resolutions": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:cloudgame_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:cloudgame_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:download_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:download_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:download_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:browsing_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:browsing_qos",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:throttle_policy",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:throttle_policy",
+      "attrs": {}
+    },
+    {
+      "src": "src:UE",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:downgrade_policy",
+      "attrs": {}
+    },
+    {
+      "src": "src:AF",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:downgrade_policy",
+      "attrs": {}
+    },
+    {
+      "src": "src:NET",
+      "rel": "ALLOWS_SCENE",
+      "dst": "scene:downgrade_policy",
+      "attrs": {}
+    },
+    {
+      "src": "neg:限速",
+      "rel": "EXCLUDES",
+      "dst": "scene:throttle_policy",
+      "attrs": {}
+    },
+    {
+      "src": "neg:降档",
+      "rel": "EXCLUDES",
+      "dst": "scene:downgrade_policy",
+      "attrs": {}
+    },
+    {
+      "src": "neg:降画质",
+      "rel": "EXCLUDES",
+      "dst": "scene:downgrade_policy",
+      "attrs": {}
+    },
+    {
+      "src": "goal:openlive",
+      "rel": "MEASURED_BY",
+      "dst": "metric:openlive:resolution",
+      "attrs": {}
+    },
+    {
+      "src": "goal:openlive",
+      "rel": "MEASURED_BY",
+      "dst": "metric:openlive:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:openlive",
+      "rel": "MEASURED_BY",
+      "dst": "metric:openlive:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:openlive",
+      "rel": "MEASURED_BY",
+      "dst": "metric:openlive:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:openlive",
+      "rel": "MEASURED_BY",
+      "dst": "metric:openlive:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:resolution",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:video",
+      "rel": "MEASURED_BY",
+      "dst": "metric:video:buffer_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:cloudgame",
+      "rel": "MEASURED_BY",
+      "dst": "metric:cloudgame:resolution",
+      "attrs": {}
+    },
+    {
+      "src": "goal:cloudgame",
+      "rel": "MEASURED_BY",
+      "dst": "metric:cloudgame:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:cloudgame",
+      "rel": "MEASURED_BY",
+      "dst": "metric:cloudgame:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:cloudgame",
+      "rel": "MEASURED_BY",
+      "dst": "metric:cloudgame:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:cloudgame",
+      "rel": "MEASURED_BY",
+      "dst": "metric:cloudgame:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:meeting",
+      "rel": "MEASURED_BY",
+      "dst": "metric:meeting:resolution",
+      "attrs": {}
+    },
+    {
+      "src": "goal:meeting",
+      "rel": "MEASURED_BY",
+      "dst": "metric:meeting:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:meeting",
+      "rel": "MEASURED_BY",
+      "dst": "metric:meeting:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:meeting",
+      "rel": "MEASURED_BY",
+      "dst": "metric:meeting:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:meeting",
+      "rel": "MEASURED_BY",
+      "dst": "metric:meeting:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:game",
+      "rel": "MEASURED_BY",
+      "dst": "metric:game:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:game",
+      "rel": "MEASURED_BY",
+      "dst": "metric:game:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:game",
+      "rel": "MEASURED_BY",
+      "dst": "metric:game:jitter_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:game",
+      "rel": "MEASURED_BY",
+      "dst": "metric:game:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:voip",
+      "rel": "MEASURED_BY",
+      "dst": "metric:voip:resolution",
+      "attrs": {}
+    },
+    {
+      "src": "goal:voip",
+      "rel": "MEASURED_BY",
+      "dst": "metric:voip:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:voip",
+      "rel": "MEASURED_BY",
+      "dst": "metric:voip:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:voip",
+      "rel": "MEASURED_BY",
+      "dst": "metric:voip:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:voip",
+      "rel": "MEASURED_BY",
+      "dst": "metric:voip:stall_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "goal:browsing",
+      "rel": "MEASURED_BY",
+      "dst": "metric:browsing:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:browsing",
+      "rel": "MEASURED_BY",
+      "dst": "metric:browsing:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:download",
+      "rel": "MEASURED_BY",
+      "dst": "metric:download:bitrate_kbps",
+      "attrs": {}
+    },
+    {
+      "src": "goal:download",
+      "rel": "MEASURED_BY",
+      "dst": "metric:download:rtt_ms",
+      "attrs": {}
+    },
+    {
+      "src": "goal:download",
+      "rel": "MEASURED_BY",
+      "dst": "metric:download:loss_ratio",
+      "attrs": {}
+    },
+    {
+      "src": "ent:FaceTime:视频通话",
+      "rel": "BELONGS_TO",
+      "dst": "cat:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:FaceTime:视频通话",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:FaceTime:视频通话",
+      "rel": "ROUTES_TO",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:QQ:视频通话",
+      "rel": "BELONGS_TO",
+      "dst": "cat:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:QQ:视频通话",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:QQ:视频通话",
+      "rel": "ROUTES_TO",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:Telegram:视频通话",
+      "rel": "BELONGS_TO",
+      "dst": "cat:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:Telegram:视频通话",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:Telegram:视频通话",
+      "rel": "ROUTES_TO",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:YY:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:云视讯:会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:云视讯:会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:云视讯:会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:今日头条:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:今日头条:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:今日头条:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:原神:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:原神:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:原神:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:和平精英:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:和平精英:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:和平精英:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕快游:云游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕快游:云游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:咪咕快游:云游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:cloudgame_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:哔哩哔哩:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:好看视频:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:好看视频:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:好看视频:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:小红书:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:视频通话",
+      "rel": "BELONGS_TO",
+      "dst": "cat:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:视频通话",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:视频通话",
+      "rel": "ROUTES_TO",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微视:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微视:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微视:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:快手:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:拼多多:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:斗鱼直播:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:暗区突围:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:暗区突围:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:暗区突围:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝主播:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝主播:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:淘宝主播:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:火山视频:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:火山视频:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:火山视频:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:爱奇艺:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:穿越火线:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:穿越火线:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:穿越火线:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:红果短剧:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:红果短剧:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:红果短剧:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:绝地求生:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:绝地求生:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:绝地求生:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:网易云游戏:云游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:网易云游戏:云游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:网易云游戏:云游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:cloudgame_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯视频:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯视频:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯视频:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:芒果TV:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:芒果TV:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:芒果TV:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:英雄联盟手游:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:英雄联盟手游:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:英雄联盟手游:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙:开直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙:开直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙:开直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:蛋仔派对:游戏",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:蛋仔派对:游戏",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:蛋仔派对:游戏",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:短视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:短视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:短视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:视频",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:视频",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:西瓜视频:视频",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:飞书:会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:飞书:会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:飞书:会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:视频会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:视频会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:视频会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:屏幕共享汇报",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:屏幕共享汇报",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯会议:屏幕共享汇报",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:视频会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:视频会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:视频会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:远程协作会议",
+      "rel": "BELONGS_TO",
+      "dst": "cat:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:远程协作会议",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:meeting",
+      "attrs": {}
+    },
+    {
+      "src": "ent:钉钉:远程协作会议",
+      "rel": "ROUTES_TO",
+      "dst": "scene:meeting_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频点播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频点播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:优酷:视频点播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:视频点播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:视频点播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:视频点播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:番剧高清观看",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:番剧高清观看",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:B站:番剧高清观看",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播推流",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播推流",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:开直播推流",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:观看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:观看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:抖音:观看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:开直播推流",
+      "rel": "BELONGS_TO",
+      "dst": "cat:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:开直播推流",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:openlive",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:开直播推流",
+      "rel": "ROUTES_TO",
+      "dst": "scene:openlive_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:观看直播",
+      "rel": "BELONGS_TO",
+      "dst": "cat:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:观看直播",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:video",
+      "attrs": {}
+    },
+    {
+      "src": "ent:虎牙直播:观看直播",
+      "rel": "ROUTES_TO",
+      "dst": "scene:video_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:竞技手游",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:竞技手游",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:王者荣耀:竞技手游",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲行动:竞技手游",
+      "rel": "BELONGS_TO",
+      "dst": "cat:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲行动:竞技手游",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:game",
+      "attrs": {}
+    },
+    {
+      "src": "ent:三角洲行动:竞技手游",
+      "rel": "ROUTES_TO",
+      "dst": "scene:game_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯START云游戏:云游戏串流",
+      "rel": "BELONGS_TO",
+      "dst": "cat:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯START云游戏:云游戏串流",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:cloudgame",
+      "attrs": {}
+    },
+    {
+      "src": "ent:腾讯START云游戏:云游戏串流",
+      "rel": "ROUTES_TO",
+      "dst": "scene:cloudgame_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:语音通话",
+      "rel": "BELONGS_TO",
+      "dst": "cat:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:语音通话",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:voip",
+      "attrs": {}
+    },
+    {
+      "src": "ent:微信:语音通话",
+      "rel": "ROUTES_TO",
+      "dst": "scene:voip_qos",
+      "attrs": {}
+    },
+    {
+      "src": "ent:百度网盘:大文件传输",
+      "rel": "BELONGS_TO",
+      "dst": "cat:download",
+      "attrs": {}
+    },
+    {
+      "src": "ent:百度网盘:大文件传输",
+      "rel": "SUPPORTS_GOAL",
+      "dst": "goal:download",
+      "attrs": {}
+    },
+    {
+      "src": "ent:百度网盘:大文件传输",
+      "rel": "ROUTES_TO",
+      "dst": "scene:download_qos",
+      "attrs": {}
+    }
+  ]
+}
