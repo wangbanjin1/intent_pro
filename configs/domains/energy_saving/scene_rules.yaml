@@ -1,0 +1,35 @@
+scenes:
+- scene_id: scene:energy_saving_policy
+  name: 端网双向节能策略
+  domain_id: energy_saving
+  allowed_sources:
+  - src:UE
+  - src:NET
+  target_categories:
+  - terminal_energy
+  supported_goals:
+  - goal:terminal_energy
+  required_slots:
+  - entity
+  optional_slots:
+  - power_mode
+  - battery_pct
+  - time_range
+  confusable_scenes: []
+  excluded_by_negations:
+  - 省电
+  - 节能
+  - 降档
+  scene_switch_fields:
+  - entity
+  - category_key
+  match_condition:
+    all:
+    - category_in:
+      - terminal_energy
+    - any:
+      - has_goal: goal:terminal_energy
+      - has_slot: power_mode
+      - has_positive_action: true
+    - not:
+        has_negated_action: 省电

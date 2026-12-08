@@ -1,0 +1,7 @@
+cases:
+- id: es_bidirectional_power_save
+  text: 手机电量只剩15%了，帮我开启双向省电模式撑到今晚10点
+  source: src:UE
+  expected_sub_decisions:
+  - decision: DETERMINED_SCENE
+    scene_id: scene:energy_saving_policy

@@ -1,0 +1,13 @@
+exemplars:
+- scene_id: scene:energy_saving_policy
+  text: 手机快没电了，帮我开启端网协同双向省电模式延长续航
+  entities: [终端设备·双向省电]
+  goals: [终端续航与双向省电]
+- scene_id: scene:energy_saving_policy
+  text: 电量低于20%自动进入深度省电降低终端功耗
+  entities: [终端设备·双向省电]
+  goals: [终端续航与双向省电]
+- scene_id: scene:energy_saving_policy
+  text: 晚上睡觉给随身终端开低功耗待机节能策略
+  entities: [终端设备·双向省电]
+  goals: [终端续航与双向省电]

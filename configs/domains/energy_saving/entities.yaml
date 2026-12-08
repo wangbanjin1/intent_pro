@@ -1,0 +1,13 @@
+entities:
+- id: ent:终端设备:双向省电
+  name: 终端设备·双向省电
+  canonical_app: 终端设备
+  sub_service: 双向省电
+  category_key: terminal_energy
+  aliases:
+  - 手机终端
+  - 随身终端
+  - 手机电量
+  - 手机续航
+  - 终端省电
+  allowed_resolutions: []

@@ -1,0 +1,110 @@
+exemplars:
+# 直播推流保障 (openlive_qos)
+- scene_id: scene:openlive_qos
+  text: 帮我给抖音开播保一下上行画质，推流千万别卡
+  entities: [抖音·开直播]
+  goals: [直播推流体验保障]
+- scene_id: scene:openlive_qos
+  text: 今晚在快手直播带货，上行推流要稳住1080P别掉帧
+  entities: [快手·开直播]
+  goals: [直播推流体验保障]
+- scene_id: scene:openlive_qos
+  text: 虎牙开播推流拉满画质，主播上行千万别转圈
+  entities: [虎牙·开直播]
+  goals: [直播推流体验保障]
+- scene_id: scene:openlive_qos
+  text: B站开直播画面要高清不糊，推流低时延
+  entities: [哔哩哔哩·开直播]
+  goals: [直播推流体验保障]
+
+# 视频点播保障 (video_qos)
+- scene_id: scene:video_qos
+  text: 帮我把看抖音直播和刷短视频的网保顺畅一点，别卡顿
+  entities: [抖音·看直播, 抖音·视频]
+  goals: [视频点播体验保障]
+- scene_id: scene:video_qos
+  text: 今晚在优酷腾讯视频追剧看4K高清电影，别转圈缓冲
+  entities: [优酷·视频, 腾讯视频·视频]
+  goals: [视频点播体验保障]
+- scene_id: scene:video_qos
+  text: 哔哩哔哩看番剧看直播，画质清晰点不卡就行
+  entities: [哔哩哔哩·看直播, 哔哩哔哩·视频]
+  goals: [视频点播体验保障]
+- scene_id: scene:video_qos
+  text: 刷抖音看视频老是加载转圈，帮我提速流畅观看
+  entities: [抖音·视频]
+  goals: [视频点播体验保障]
+
+# 视频会议保障 (meeting_qos)
+- scene_id: scene:meeting_qos
+  text: 下午腾讯会议向老板汇报共享屏幕，画面清晰语音千万别卡
+  entities: [腾讯会议·会议]
+  goals: [视频会议体验保障]
+- scene_id: scene:meeting_qos
+  text: 钉钉视频会议和飞书开会需要稳定网络，别掉线
+  entities: [钉钉·会议, 飞书·会议]
+  goals: [视频会议体验保障]
+- scene_id: scene:meeting_qos
+  text: Zoom远程协作会议保高清不卡顿，低延迟发言同步
+  entities: [Zoom·会议]
+  goals: [视频会议体验保障]
+
+# 竞技手游保障 (game_qos)
+- scene_id: scene:game_qos
+  text: 晚上打王者荣耀排位赛，压低延迟和抖动别跳ping
+  entities: [王者荣耀·游戏]
+  goals: [竞技手游体验保障]
+- scene_id: scene:game_qos
+  text: 和平精英三角洲行动开黑，网络一定要稳跟手别460
+  entities: [和平精英·游戏, 三角洲行动·竞技手游]
+  goals: [竞技手游体验保障]
+- scene_id: scene:game_qos
+  text: 原神英雄联盟手游加速，打团绝对不能卡顿掉帧
+  entities: [原神·游戏]
+  goals: [竞技手游体验保障]
+
+# 云游戏串流保障 (cloudgame_qos)
+- scene_id: scene:cloudgame_qos
+  text: 咪咕快游云游戏串流画质1080P，操作低延迟别糊
+  entities: [咪咕快游·云游戏]
+  goals: [云游戏体验保障]
+- scene_id: scene:cloudgame_qos
+  text: 腾讯START云游戏和网易云游戏保畅玩不卡顿
+  entities: [腾讯START·云游戏]
+  goals: [云游戏体验保障]
+
+# 实时音视频通话保障 (voip_qos)
+- scene_id: scene:voip_qos
+  text: 微信视频通话和FaceTime聊天声音画面同步别断麦
+  entities: [微信·视频通话, FaceTime·视频通话]
+  goals: [实时音视频通话体验保障]
+- scene_id: scene:voip_qos
+  text: QQ语音通话和Telegram通话保持清晰稳定不掉线
+  entities: [QQ·视频通话, Telegram·视频通话]
+  goals: [实时音视频通话体验保障]
+
+# 大文件传输保障 (download_qos)
+- scene_id: scene:download_qos
+  text: 百度网盘和阿里云盘下载大文件提速，传资料快点
+  entities: [百度网盘·大文件传输]
+  goals: [大文件传输体验保障]
+- scene_id: scene:download_qos
+  text: 夸克网盘上传超大视频素材，保障带宽跑满
+  entities: [夸克网盘·大文件传输]
+  goals: [大文件传输体验保障]
+
+# 网页浏览保障 (browsing_qos)
+- scene_id: scene:browsing_qos
+  text: 手机浏览器刷网页加载快点，打开页面别转圈
+  entities: [浏览器·网页浏览]
+  goals: [网页浏览体验保障]
+
+# 策略类场景 (throttle_policy / downgrade_policy)
+- scene_id: scene:throttle_policy
+  source: src:AF
+  text: 对指定后台高流量应用执行限速管控策略
+  goals: []
+- scene_id: scene:downgrade_policy
+  source: src:NET
+  text: 网络拥塞时对非重点视频业务执行画质降档策略
+  goals: []

@@ -1,0 +1,616 @@
+{
+  "version": "rb-3f00a1d7d4",
+  "total_domains": 2,
+  "total_scenes": 12,
+  "scenes": [
+    {
+      "scene_id": "scene:fault_lag_diag",
+      "name": "网络卡顿故障排查",
+      "domain_id": "fault_diagnosis",
+      "allowed_sources": [
+        "src:UE",
+        "src:NET"
+      ],
+      "target_categories": [
+        "lag_fault"
+      ],
+      "supported_goals": [
+        "goal:lag_fault"
+      ],
+      "required_slots": [
+        "entity",
+        "fault_symptom"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:fault_disconnect_diag"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "lag_fault"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:lag_fault"
+              },
+              {
+                "has_slot": "fault_symptom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:fault_disconnect_diag",
+      "name": "无法联网故障排查",
+      "domain_id": "fault_diagnosis",
+      "allowed_sources": [
+        "src:UE",
+        "src:NET"
+      ],
+      "target_categories": [
+        "disconnect_fault"
+      ],
+      "supported_goals": [
+        "goal:disconnect_fault"
+      ],
+      "required_slots": [
+        "entity",
+        "fault_symptom"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:fault_lag_diag"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "disconnect_fault"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:disconnect_fault"
+              },
+              {
+                "has_slot": "fault_symptom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:openlive_qos",
+      "name": "直播推流保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "openlive"
+      ],
+      "supported_goals": [
+        "goal:openlive"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:video_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "openlive"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:openlive"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:video_qos",
+      "name": "视频点播保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "video"
+      ],
+      "supported_goals": [
+        "goal:video"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:openlive_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "video"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:video"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:meeting_qos",
+      "name": "视频会议保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "meeting"
+      ],
+      "supported_goals": [
+        "goal:meeting"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:voip_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "meeting"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:meeting"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:game_qos",
+      "name": "竞技手游保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "game"
+      ],
+      "supported_goals": [
+        "goal:game"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range",
+        "location"
+      ],
+      "confusable_scenes": [
+        "scene:cloudgame_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "game"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:game"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:cloudgame_qos",
+      "name": "云游戏串流保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:UE"
+      ],
+      "target_categories": [
+        "cloudgame"
+      ],
+      "supported_goals": [
+        "goal:cloudgame"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range"
+      ],
+      "confusable_scenes": [
+        "scene:game_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "cloudgame"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:cloudgame"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:voip_qos",
+      "name": "实时音视频通话保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "voip"
+      ],
+      "supported_goals": [
+        "goal:voip"
+      ],
+      "required_slots": [
+        "entity",
+        "metric_or_goal"
+      ],
+      "optional_slots": [
+        "time_range"
+      ],
+      "confusable_scenes": [
+        "scene:meeting_qos"
+      ],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "voip"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:voip"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:download_qos",
+      "name": "大文件传输保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "download"
+      ],
+      "supported_goals": [
+        "goal:download"
+      ],
+      "required_slots": [
+        "entity"
+      ],
+      "optional_slots": [
+        "time_range",
+        "metric_or_goal"
+      ],
+      "confusable_scenes": [],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "download"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:download"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:browsing_qos",
+      "name": "网页浏览保障",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [
+        "browsing"
+      ],
+      "supported_goals": [
+        "goal:browsing"
+      ],
+      "required_slots": [
+        "entity"
+      ],
+      "optional_slots": [
+        "time_range"
+      ],
+      "confusable_scenes": [],
+      "excluded_by_negations": [],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "category_in": [
+              "browsing"
+            ]
+          },
+          {
+            "any": [
+              {
+                "has_goal": "goal:browsing"
+              },
+              {
+                "has_valid_domain_slot": true
+              },
+              {
+                "has_positive_action": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:throttle_policy",
+      "name": "业务限速策略",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET"
+      ],
+      "target_categories": [],
+      "supported_goals": [],
+      "required_slots": [
+        "entity",
+        "action"
+      ],
+      "optional_slots": [
+        "time_range"
+      ],
+      "confusable_scenes": [],
+      "excluded_by_negations": [
+        "限速"
+      ],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "has_action": "限速"
+          },
+          {
+            "not": {
+              "has_negated_action": "限速"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "scene:downgrade_policy",
+      "name": "画质降档策略",
+      "domain_id": "network_assurance",
+      "allowed_sources": [
+        "src:AF",
+        "src:NET",
+        "src:UE"
+      ],
+      "target_categories": [],
+      "supported_goals": [],
+      "required_slots": [
+        "entity",
+        "action"
+      ],
+      "optional_slots": [
+        "time_range"
+      ],
+      "confusable_scenes": [],
+      "excluded_by_negations": [
+        "降档",
+        "降画质"
+      ],
+      "scene_switch_fields": [
+        "entity",
+        "sub_service",
+        "category_key"
+      ],
+      "match_condition": {
+        "all": [
+          {
+            "has_action": "降档"
+          },
+          {
+            "not": {
+              "has_negated_action": "降档"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

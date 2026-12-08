@@ -1,0 +1,952 @@
+entities:
+- id: ent:FaceTime:视频通话
+  name: FaceTime·视频通话
+  canonical_app: FaceTime
+  sub_service: 视频通话
+  category_key: voip
+  aliases:
+  - facetime
+  - ft
+  allowed_resolutions:
+  - 720
+- id: ent:QQ:视频通话
+  name: QQ·视频通话
+  canonical_app: QQ
+  sub_service: 视频通话
+  category_key: voip
+  aliases:
+  - qq
+  allowed_resolutions:
+  - 360
+- id: ent:Telegram:视频通话
+  name: Telegram·视频通话
+  canonical_app: Telegram
+  sub_service: 视频通话
+  category_key: voip
+  aliases:
+  - telegram
+  - tg
+  - 电报
+  allowed_resolutions:
+  - 360
+  - 540
+  - 720
+  - 1080
+- id: ent:YY:开直播
+  name: YY·开直播
+  canonical_app: YY
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - yy
+  - yy直播
+  - yy语音
+  - yy频道
+  allowed_resolutions:
+  - 720
+- id: ent:YY:看直播
+  name: YY·看直播
+  canonical_app: YY
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - yy
+  - yy直播
+  - yy语音
+  - yy频道
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:三角洲:游戏
+  name: 三角洲·游戏
+  canonical_app: 三角洲
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - sanjiaozhou
+  - 三角
+  - 三角洲
+  - 三角洲行动
+  - 玩洲
+  allowed_resolutions: []
+- id: ent:云视讯:会议
+  name: 云视讯·会议
+  canonical_app: 云视讯
+  sub_service: 会议
+  category_key: meeting
+  aliases:
+  - yunshixun
+  - 云会
+  - 云视讯
+  - 云视频
+  allowed_resolutions:
+  - 360
+- id: ent:今日头条:短视频
+  name: 今日头条·短视频
+  canonical_app: 今日头条
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - jinritoutiao
+  - 今日
+  - 今日头条
+  - 头条
+  allowed_resolutions: []
+- id: ent:优酷:视频
+  name: 优酷·视频
+  canonical_app: 优酷
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - youku
+  - 优酷
+  - 优酷视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:原神:游戏
+  name: 原神·游戏
+  canonical_app: 原神
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - genshin
+  - yuanshen
+  - 原神
+  - 原神米游
+  - 打原
+  allowed_resolutions: []
+- id: ent:和平精英:游戏
+  name: 和平精英·游戏
+  canonical_app: 和平精英
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - hepingjingying
+  - 和平
+  - 和平精英
+  - 和平行动
+  allowed_resolutions: []
+- id: ent:咪咕:视频
+  name: 咪咕·视频
+  canonical_app: 咪咕
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - migu
+  - 咪咕
+  - 咪咕影视
+  - 咪咕视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:咪咕快游:云游戏
+  name: 咪咕快游·云游戏
+  canonical_app: 咪咕快游
+  sub_service: 云游戏
+  category_key: cloudgame
+  aliases:
+  - migukuaiyou
+  - 咪咕快游
+  - 咪咕游戏
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:哔哩哔哩:开直播
+  name: 哔哩哔哩·开直播
+  canonical_app: 哔哩哔哩
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - B站
+  - bilibili
+  - b站
+  - 哔哩哔哩
+  - 哔站
+  - 小破站
+  - 阿b
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:哔哩哔哩:看直播
+  name: 哔哩哔哩·看直播
+  canonical_app: 哔哩哔哩
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - B站
+  - bilibili
+  - b站
+  - 哔哩哔哩
+  - 哔站
+  - 小破站
+  - 阿b
+  allowed_resolutions:
+  - 540
+- id: ent:哔哩哔哩:视频
+  name: 哔哩哔哩·视频
+  canonical_app: 哔哩哔哩
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - B站
+  - bilibili
+  - b站
+  - 哔哩哔哩
+  - 哔站
+  - 小破站
+  - 阿b
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:好看视频:短视频
+  name: 好看视频·短视频
+  canonical_app: 好看视频
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - haokan
+  - 好看
+  - 好看短视频
+  - 好看视频
+  allowed_resolutions: []
+- id: ent:小红书:开直播
+  name: 小红书·开直播
+  canonical_app: 小红书
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - xhs
+  - xiaohongshu
+  - 小红书
+  - 红薯
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:小红书:看直播
+  name: 小红书·看直播
+  canonical_app: 小红书
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - xhs
+  - xiaohongshu
+  - 小红书
+  - 红薯
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:小红书:短视频
+  name: 小红书·短视频
+  canonical_app: 小红书
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - xhs
+  - xiaohongshu
+  - 小红书
+  - 红薯
+  allowed_resolutions: []
+- id: ent:微信:开直播
+  name: 微信·开直播
+  canonical_app: 微信
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - wechat
+  - weixin
+  - wx
+  - 微信
+  - 微信号
+  allowed_resolutions:
+  - 1080
+- id: ent:微信:看直播
+  name: 微信·看直播
+  canonical_app: 微信
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - wechat
+  - weixin
+  - wx
+  - 微信
+  - 微信号
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:微信:短视频
+  name: 微信·短视频
+  canonical_app: 微信
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - wechat
+  - weixin
+  - wx
+  - 微信
+  - 微信号
+  allowed_resolutions: []
+- id: ent:微信:视频通话
+  name: 微信·视频通话
+  canonical_app: 微信
+  sub_service: 视频通话
+  category_key: voip
+  aliases:
+  - wechat
+  - weixin
+  - wx
+  - 微信
+  - 微信号
+  allowed_resolutions:
+  - 360
+- id: ent:微视:短视频
+  name: 微视·短视频
+  canonical_app: 微视
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - weishi
+  - 微视
+  - 腾讯微视
+  allowed_resolutions: []
+- id: ent:快手:开直播
+  name: 快手·开直播
+  canonical_app: 快手
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - kuaishou
+  - 快手
+  - 快手视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:快手:看直播
+  name: 快手·看直播
+  canonical_app: 快手
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - kuaishou
+  - 快手
+  - 快手视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:快手:短视频
+  name: 快手·短视频
+  canonical_app: 快手
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - kuaishou
+  - 快手
+  - 快手视频
+  allowed_resolutions: []
+- id: ent:抖音:开直播
+  name: 抖音·开直播
+  canonical_app: 抖音
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - DY
+  - douyin
+  - dy
+  - 刷抖音
+  - 抖音
+  - 阿抖
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:抖音:看直播
+  name: 抖音·看直播
+  canonical_app: 抖音
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - DY
+  - douyin
+  - dy
+  - 刷抖音
+  - 抖音
+  - 阿抖
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:抖音:短视频
+  name: 抖音·短视频
+  canonical_app: 抖音
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - DY
+  - douyin
+  - dy
+  - 刷抖音
+  - 抖音
+  - 阿抖
+  allowed_resolutions: []
+- id: ent:拼多多:开直播
+  name: 拼多多·开直播
+  canonical_app: 拼多多
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - PDD
+  - pdd
+  - pinduoduo
+  - 拼多多
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:拼多多:看直播
+  name: 拼多多·看直播
+  canonical_app: 拼多多
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - PDD
+  - pdd
+  - pinduoduo
+  - 拼多多
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:斗鱼直播:开直播
+  name: 斗鱼直播·开直播
+  canonical_app: 斗鱼直播
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - douyu
+  - 斗鱼
+  - 斗鱼直播
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:斗鱼直播:看直播
+  name: 斗鱼直播·看直播
+  canonical_app: 斗鱼直播
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - douyu
+  - 斗鱼
+  - 斗鱼直播
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:暗区突围:游戏
+  name: 暗区突围·游戏
+  canonical_app: 暗区突围
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - anqutuwei
+  - 暗区
+  - 暗区突围
+  - 暗区行动
+  allowed_resolutions: []
+- id: ent:淘宝:看直播
+  name: 淘宝·看直播
+  canonical_app: 淘宝
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - taobao
+  - 淘宝
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:淘宝:短视频
+  name: 淘宝·短视频
+  canonical_app: 淘宝
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - taobao
+  - 淘宝
+  allowed_resolutions: []
+- id: ent:淘宝主播:开直播
+  name: 淘宝主播·开直播
+  canonical_app: 淘宝主播
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - taobaozhubo
+  - 淘宝主播
+  - 淘宝直播
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:火山视频:短视频
+  name: 火山视频·短视频
+  canonical_app: 火山视频
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - huoshan
+  - 火山
+  - 火山小视频
+  - 火山视频
+  allowed_resolutions: []
+- id: ent:爱奇艺:看直播
+  name: 爱奇艺·看直播
+  canonical_app: 爱奇艺
+  sub_service: 看直播
+  category_key: video
+  aliases:
+  - iqiyi
+  - 奇艺
+  - 爱奇艺
+  - 爱奇艺视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:爱奇艺:视频
+  name: 爱奇艺·视频
+  canonical_app: 爱奇艺
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - iqiyi
+  - 奇艺
+  - 爱奇艺
+  - 爱奇艺视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:王者荣耀:游戏
+  name: 王者荣耀·游戏
+  canonical_app: 王者荣耀
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - wangzherongyao
+  - wzry
+  - 农药
+  - 打农
+  - 王者
+  - 王者荣耀
+  allowed_resolutions: []
+- id: ent:穿越火线:游戏
+  name: 穿越火线·游戏
+  canonical_app: 穿越火线
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - chuanyuehuoxian
+  - crossfire
+  - cs
+  - csgo
+  - 穿越火线
+  allowed_resolutions: []
+- id: ent:红果短剧:短视频
+  name: 红果短剧·短视频
+  canonical_app: 红果短剧
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - hongguo
+  - 红果
+  - 红果剧
+  - 红果短剧
+  allowed_resolutions: []
+- id: ent:绝地求生:游戏
+  name: 绝地求生·游戏
+  canonical_app: 绝地求生
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - pubg
+  - 吃鸡
+  - 大逃杀
+  - 绝地求生
+  allowed_resolutions: []
+- id: ent:网易云游戏:云游戏
+  name: 网易云游戏·云游戏
+  canonical_app: 网易云游戏
+  sub_service: 云游戏
+  category_key: cloudgame
+  aliases:
+  - wangyiyunyou
+  - 网易云游
+  - 网易云游戏
+  - 网易游戏
+  allowed_resolutions:
+  - 720
+  - 1080
+- id: ent:腾讯会议:会议
+  name: 腾讯会议·会议
+  canonical_app: 腾讯会议
+  sub_service: 会议
+  category_key: meeting
+  aliases:
+  - tencentmeeting
+  - 会议通
+  - 腾会
+  - 腾讯会议
+  allowed_resolutions:
+  - 720
+- id: ent:腾讯视频:视频
+  name: 腾讯视频·视频
+  canonical_app: 腾讯视频
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - tencentvideo
+  - 腾讯
+  - 腾讯视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:芒果TV:视频
+  name: 芒果TV·视频
+  canonical_app: 芒果TV
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - mango
+  - 芒果
+  - 芒果tv
+  - 芒果视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:英雄联盟手游:游戏
+  name: 英雄联盟手游·游戏
+  canonical_app: 英雄联盟手游
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - lol
+  - yingxionglianmeng
+  - 打撸
+  - 英雄
+  - 英雄联盟
+  - 英雄联盟手游
+  allowed_resolutions: []
+- id: ent:虎牙:开直播
+  name: 虎牙·开直播
+  canonical_app: 虎牙
+  sub_service: 开直播
+  category_key: openlive
+  aliases:
+  - huyazhibo
+  - 虎牙
+  - 虎牙直播
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:蛋仔派对:游戏
+  name: 蛋仔派对·游戏
+  canonical_app: 蛋仔派对
+  sub_service: 游戏
+  category_key: game
+  aliases:
+  - danzaipaidui
+  - 蛋仔
+  - 蛋仔派对
+  allowed_resolutions: []
+- id: ent:西瓜视频:短视频
+  name: 西瓜视频·短视频
+  canonical_app: 西瓜视频
+  sub_service: 短视频
+  category_key: short_video
+  aliases:
+  - xigua
+  - 西瓜
+  - 西瓜视频
+  allowed_resolutions: []
+- id: ent:西瓜视频:视频
+  name: 西瓜视频·视频
+  canonical_app: 西瓜视频
+  sub_service: 视频
+  category_key: video
+  aliases:
+  - xigua
+  - 西瓜
+  - 西瓜视频
+  allowed_resolutions:
+  - 540
+  - 720
+  - 1080
+- id: ent:钉钉:会议
+  name: 钉钉·会议
+  canonical_app: 钉钉
+  sub_service: 会议
+  category_key: meeting
+  aliases:
+  - dingding
+  - dingtalk
+  - 钉钉
+  allowed_resolutions:
+  - 360
+  - 720
+- id: ent:飞书:会议
+  name: 飞书·会议
+  canonical_app: 飞书
+  sub_service: 会议
+  category_key: meeting
+  aliases:
+  - feishu
+  - lark
+  - 飞书
+  allowed_resolutions:
+  - 360
+- id: ent:腾讯会议:视频会议
+  name: 腾讯会议·视频会议
+  canonical_app: 腾讯会议
+  sub_service: 视频会议
+  category_key: meeting
+  aliases:
+  - tencentmeeting
+  - 会议通
+  - 腾会
+  - 腾讯会议
+  allowed_resolutions:
+  - 270
+  - 360
+  - 720
+- id: ent:腾讯会议:屏幕共享汇报
+  name: 腾讯会议·屏幕共享汇报
+  canonical_app: 腾讯会议
+  sub_service: 屏幕共享汇报
+  category_key: meeting
+  aliases:
+  - tencentmeeting
+  - 会议通
+  - 腾会
+  - 腾讯会议
+  allowed_resolutions:
+  - 270
+  - 360
+  - 720
+- id: ent:钉钉:视频会议
+  name: 钉钉·视频会议
+  canonical_app: 钉钉
+  sub_service: 视频会议
+  category_key: meeting
+  aliases:
+  - dingding
+  - dingtalk
+  - 钉钉
+  allowed_resolutions:
+  - 270
+  - 360
+  - 720
+- id: ent:钉钉:远程协作会议
+  name: 钉钉·远程协作会议
+  canonical_app: 钉钉
+  sub_service: 远程协作会议
+  category_key: meeting
+  aliases:
+  - dingding
+  - dingtalk
+  - 钉钉
+  allowed_resolutions:
+  - 270
+  - 360
+  - 720
+- id: ent:优酷:视频点播
+  name: 优酷·视频点播
+  canonical_app: 优酷
+  sub_service: 视频点播
+  category_key: video
+  aliases:
+  - youku
+  - 优酷
+  - 优酷视频
+  allowed_resolutions:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:B站:视频点播
+  name: B站·视频点播
+  canonical_app: B站
+  sub_service: 视频点播
+  category_key: video
+  aliases:
+  - B站
+  - bilibili
+  - b站
+  - 哔哩哔哩
+  - 哔站
+  - 小破站
+  - 阿b
+  allowed_resolutions:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:B站:番剧高清观看
+  name: B站·番剧高清观看
+  canonical_app: B站
+  sub_service: 番剧高清观看
+  category_key: video
+  aliases:
+  - B站
+  - bilibili
+  - b站
+  - 哔哩哔哩
+  - 哔站
+  - 小破站
+  - 阿b
+  allowed_resolutions:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:抖音:开直播推流
+  name: 抖音·开直播推流
+  canonical_app: 抖音
+  sub_service: 开直播推流
+  category_key: openlive
+  aliases:
+  - DY
+  - douyin
+  - dy
+  - 刷抖音
+  - 抖音
+  - 阿抖
+  allowed_resolutions:
+  - 480
+  - 540
+  - 720
+  - 1080
+- id: ent:抖音:观看直播
+  name: 抖音·观看直播
+  canonical_app: 抖音
+  sub_service: 观看直播
+  category_key: video
+  aliases:
+  - DY
+  - douyin
+  - dy
+  - 刷抖音
+  - 抖音
+  - 阿抖
+  allowed_resolutions:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:虎牙直播:开直播推流
+  name: 虎牙直播·开直播推流
+  canonical_app: 虎牙直播
+  sub_service: 开直播推流
+  category_key: openlive
+  aliases:
+  - huyazhibo
+  - 虎牙
+  - 虎牙直播
+  allowed_resolutions:
+  - 480
+  - 540
+  - 720
+  - 1080
+- id: ent:虎牙直播:观看直播
+  name: 虎牙直播·观看直播
+  canonical_app: 虎牙直播
+  sub_service: 观看直播
+  category_key: video
+  aliases:
+  - huyazhibo
+  - 虎牙
+  - 虎牙直播
+  allowed_resolutions:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+- id: ent:王者荣耀:竞技手游
+  name: 王者荣耀·竞技手游
+  canonical_app: 王者荣耀
+  sub_service: 竞技手游
+  category_key: game
+  aliases:
+  - wangzherongyao
+  - wzry
+  - 农药
+  - 打农
+  - 王者
+  - 王者荣耀
+  allowed_resolutions: []
+- id: ent:三角洲行动:竞技手游
+  name: 三角洲行动·竞技手游
+  canonical_app: 三角洲行动
+  sub_service: 竞技手游
+  category_key: game
+  aliases:
+  - sanjiaozhou
+  - 三角
+  - 三角洲
+  - 三角洲行动
+  - 玩洲
+  allowed_resolutions: []
+- id: ent:腾讯START云游戏:云游戏串流
+  name: 腾讯START云游戏·云游戏串流
+  canonical_app: 腾讯START云游戏
+  sub_service: 云游戏串流
+  category_key: cloudgame
+  aliases:
+  - 腾讯START云游戏
+  allowed_resolutions:
+  - 480
+  - 540
+  - 720
+  - 1080
+- id: ent:微信:语音通话
+  name: 微信·语音通话
+  canonical_app: 微信
+  sub_service: 语音通话
+  category_key: voip
+  aliases:
+  - wechat
+  - weixin
+  - wx
+  - 微信
+  - 微信号
+  allowed_resolutions:
+  - 270
+  - 360
+  - 720
+- id: ent:百度网盘:大文件传输
+  name: 百度网盘·大文件传输
+  canonical_app: 百度网盘
+  sub_service: 大文件传输
+  category_key: download
+  aliases:
+  - 百度网盘
+  allowed_resolutions: []

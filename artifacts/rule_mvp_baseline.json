@@ -1,0 +1,27 @@
+{
+  "bundle_version": "rb-3f00a1d7d4",
+  "evaluated_turns": 300,
+  "total_sub_intents": 396,
+  "decision_distribution": {
+    "DETERMINED_SCENE": 274,
+    "TO_SEMANTIC_MATCHING": 95,
+    "TO_SMALL_MODEL_UNDETERMINED": 26,
+    "NON_EXECUTE": 1
+  },
+  "rule_direct_rate": 0.6919,
+  "to_semantic_rate": 0.2399,
+  "to_slm_rate": 0.0657,
+  "unresolved_reason_breakdown": {
+    "multiple_candidate_scenes_supported": 19,
+    "no_scene_rule_matched": 76,
+    "residual_unhandled_condition": 3,
+    "unknown_entity_with_domain_signal": 23
+  },
+  "determined_scene_top": {
+    "scene:video_qos": 123,
+    "scene:openlive_qos": 57,
+    "scene:voip_qos": 46,
+    "scene:meeting_qos": 32,
+    "scene:cloudgame_qos": 16
+  }
+}

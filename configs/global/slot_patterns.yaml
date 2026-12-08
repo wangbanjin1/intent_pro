@@ -1,0 +1,79 @@
+comparison_operators:
+  le:
+  - <=
+  - ≤
+  - 不超过
+  - 以内
+  - 以下
+  - 低于
+  - 小于等于
+  - 不高于
+  - 压到
+  - 控制在
+  ge:
+  - '>='
+  - ≥
+  - 不低于
+  - 以上
+  - 高于
+  - 大于等于
+  - 至少
+  - 拉到
+  - 保到
+  eq:
+  - '='
+  - 等于
+  - 设为
+  - 改成
+  - 调成
+time_range_regex: (?:今天|明天|今晚|明晚|后天|每日|每天|每周[一二三四五六日天]|\d{1,2}月\d{1,2}[日号])?(?:上午|下午|晚上|早间|凌晨|中午)?\d{1,2}(?:点半|[:时点]\d{1,2}分?|[:时点])?\s*(?:到|至|-|~)\s*(?:上午|下午|晚上|早间|凌晨|中午)?\d{1,2}(?:点半|[:时点]\d{1,2}分?|[:时点])?
+duration_regex: (\d+(?:\.\d+)?)\s*(分钟|小时|个半小时|min|h)
+numeric_extractors:
+- slot_key: resolution
+  pattern: (?:画质|分辨率|清晰度)?\s*(4k|2k|2160p?|1080p?|720p?|540p?|480p?|360p?|270p?)
+  unit: p
+  value_map:
+    4k: 2160
+    2k: 1440
+  default_op: ge
+- slot_key: jitter_ms
+  pattern: 抖动[^0-9]{0,6}(\d+(?:\.\d+)?)\s*(ms|毫秒|s|秒)
+  unit: ms
+  unit_scale:
+    s: 1000
+    秒: 1000
+    ms: 1
+    毫秒: 1
+  default_op: le
+- slot_key: rtt_ms
+  pattern: (?:时延|延迟|rtt)[^0-9]{0,6}(\d+(?:\.\d+)?)\s*(ms|毫秒|s|秒)
+  unit: ms
+  unit_scale:
+    s: 1000
+    秒: 1000
+    ms: 1
+    毫秒: 1
+  default_op: le
+- slot_key: bitrate_kbps
+  pattern: (?:码率|带宽)[^0-9]{0,6}(\d+(?:\.\d+)?)\s*(mbps|kbps|m|k)
+  unit: kbps
+  unit_scale:
+    mbps: 1000
+    m: 1000
+    kbps: 1
+    k: 1
+  default_op: ge
+- slot_key: loss_ratio
+  pattern: 丢包率?[^0-9]{0,6}(\d+(?:\.\d+)?)\s*(%|％)
+  unit: '%'
+  unit_scale:
+    '%': 1
+    ％: 1
+  default_op: le
+- slot_key: battery_pct
+  pattern: (?:电量|剩余电量|电)[^0-9]{0,6}(\d+(?:\.\d+)?)\s*(%|％)
+  unit: '%'
+  unit_scale:
+    '%': 1
+    ％: 1
+  default_op: le

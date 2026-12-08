@@ -1,0 +1,39 @@
+cases:
+- id: na_rule_multi_closed
+  text: 今晚8点到10点，把抖音开播画质保到720P，不对改成1080P；顺便保下王者抖动≤20ms、画质4K，别降档
+  source: src:UE
+  expected_sub_decisions:
+  - decision: DETERMINED_SCENE
+    scene_id: scene:openlive_qos
+  - decision: DETERMINED_SCENE
+    scene_id: scene:game_qos
+- id: na_entity_hit_goal_unmatched
+  text: 帮我查一下抖音的记录
+  source: src:UE
+  expected_sub_decisions:
+  - decision: TO_SEMANTIC_MATCHING
+    unresolved_reason: entity_hit_goal_unmatched
+- id: na_ambiguous_multi_scene_to_semantic
+  text: 帮我给抖音提速一下，卡死了
+  source: src:UE
+  expected_sub_decisions:
+  - decision: TO_SEMANTIC_MATCHING
+    unresolved_reason: multiple_candidate_scenes_supported
+- id: na_non_exec_consult
+  text: 如果给王者荣耀开加速，会多扣流量吗？
+  source: src:UE
+  expected_route: NON_EXECUTE
+- id: na_residual_cost_to_slm
+  text: 把腾讯会议保到1080P，但如果超过10块钱就别开了
+  source: src:UE
+  expected_route: TO_SMALL_MODEL_UNDETERMINED
+- id: na_ood_no_hit_to_semantic
+  text: 帮我查一下明天北京天气怎么样
+  source: src:UE
+  expected_sub_decisions:
+  - decision: TO_SEMANTIC_MATCHING
+    unresolved_reason: no_scene_rule_matched
+- id: na_unknown_entity_with_domain_metric_to_slm
+  text: 把星辰直播Pro的画质保到1080P，时延不超过50ms
+  source: src:UE
+  expected_route: TO_SMALL_MODEL_UNDETERMINED

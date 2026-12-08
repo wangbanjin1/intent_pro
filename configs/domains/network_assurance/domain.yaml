@@ -1,0 +1,1711 @@
+domain_id: network_assurance
+name: 移动网络体验保障
+enabled: true
+intent_type_aliases:
+- 移动网络体验保障
+- 体验保障
+- 网络保障
+positive_actions:
+- 保障
+- 保一下
+- 保下
+- 申请
+- 开启
+- 加上
+- 拉到
+- 压到
+- 控制在
+- 保持
+- 加速
+- 优化
+- 调整
+- 设置
+- 提速
+negatable_actions:
+- 改时长
+- 改时间
+- 限速
+- 降档
+- 降画质
+- 取消
+- 关闭
+- 动
+sub_service_category_map:
+  开直播: openlive
+  开直播推流: openlive
+  直播推流: openlive
+  开播: openlive
+  推流: openlive
+  openlive: openlive
+  看直播: video
+  观看直播: video
+  live: video
+  视频: video
+  视频点播: video
+  短视频: short_video
+  shortvideo: short_video
+  看剧: video
+  番剧高清观看: video
+  会议: meeting
+  视频会议: meeting
+  屏幕共享汇报: meeting
+  远程协作会议: meeting
+  meeting: meeting
+  游戏: game
+  竞技手游: game
+  排位: game
+  排位赛: game
+  game: game
+  云游戏: cloudgame
+  云游戏串流: cloudgame
+  视频通话: voip
+  语音通话: voip
+  通话: voip
+  大文件传输: download
+  下载: download
+  上传: download
+  网页浏览: browsing
+  上行: openlive
+slot_synonyms:
+  resolution:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  rtt:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  services:
+    开直播:
+      general_aliases:
+      - 开直播
+      - 推流
+      - 开播
+      - 做直播
+      - 直播推流
+      - 现场开播
+      archetype_aliases:
+        athlete_speaker:
+        - 巡讲推流
+        - 现场推流
+        - 开场推流
+        - 现场开播
+        outdoor_streamer:
+        - 户外开播
+        - 上播
+        - 开麦推流
+        - 开播保障
+        commercial:
+        - 产品宣讲推流
+        - 发布会推流
+        - 直播保障
+    看直播:
+      general_aliases:
+      - 看直播
+      - 观赛
+      - 刷直播
+      - 进直播间
+      archetype_aliases:
+        athlete_speaker:
+        - 赛事回放
+        - 观赛复盘
+        - 看录像回放
+        outdoor_streamer:
+        - 看同行直播
+        - 查房
+        - 盯直播间
+    视频通话:
+      general_aliases:
+      - 视频通话
+      - 打视频
+      - 连线
+      - 视频连麦
+      - 视频对讲
+      archetype_aliases:
+        athlete_speaker:
+        - 跟领队碰头
+        - 团队连线
+        - 对流程视频
+        - 后勤连线
+        business:
+        - 视频对齐
+        - 远程视频
+        - 线上连线
+        life:
+        - 跟家里打视频
+        - 跟家人视频
+        - 视频报个平安
+    会议:
+      general_aliases:
+      - 开会
+      - 进会议室
+      - 入会
+      - 线上会议
+      archetype_aliases:
+        athlete_speaker:
+        - 组委会例会
+        - 宣讲复盘会
+        - 通气会
+        business:
+        - 周例会
+        - 项目对齐会
+        - 客户沟通会
+    短视频:
+      general_aliases:
+      - 看短视频
+      - 刷视频
+      - 短视频浏览
+      - 刷短剧
+    游戏:
+      general_aliases:
+      - 打游戏
+      - 玩游戏
+      - 打把排位
+      - 开黑
+    云游戏:
+      general_aliases:
+      - 玩云游戏
+      - 免下载游戏
+      - 云端游戏
+  duration:
+    30min:
+    - 半小时
+    - 30分钟
+    - 一会儿
+    - 小半晌
+    - 一小会儿
+    - 抽空开会儿
+    - 短保一会儿
+    60min:
+    - 一个小时
+    - 60分钟
+    - 1小时
+    - 一小时左右
+    - 一个钟头
+    - 整整一小时
+    - 保个一小时
+    90min:
+    - 一个半小时
+    - 90分钟
+    - 一个半小时左右
+    - 一个半钟头
+    - 稍长一会儿
+    120min:
+    - 两个小时
+    - 2小时
+    - 120分钟
+    - 两小时整
+    - 两个钟头
+    - 两钟头左右
+    180min:
+    - 三个小时
+    - 3小时
+    - 180分钟
+    - 三小时整
+    - 三个钟头
+categories:
+- id: cat:openlive
+  category_key: openlive
+  name: 直播推流
+  attrs:
+    traffic_dir: uplink_dominant
+    is_key_business: true
+- id: cat:video
+  category_key: video
+  name: 视频点播
+  attrs:
+    traffic_dir: downlink_dominant
+    is_key_business: true
+- id: cat:cloudgame
+  category_key: cloudgame
+  name: 云游戏
+  attrs:
+    traffic_dir: downlink_dominant
+    is_key_business: true
+- id: cat:meeting
+  category_key: meeting
+  name: 视频会议
+  attrs:
+    traffic_dir: balanced
+    is_key_business: true
+- id: cat:game
+  category_key: game
+  name: 竞技手游
+  attrs:
+    traffic_dir: balanced
+    is_key_business: true
+- id: cat:voip
+  category_key: voip
+  name: 实时音视频通话
+  attrs:
+    traffic_dir: balanced
+    is_key_business: true
+- id: cat:browsing
+  category_key: browsing
+  name: 网页浏览
+  attrs:
+    traffic_dir: downlink_dominant
+    is_key_business: false
+- id: cat:download
+  category_key: download
+  name: 大文件传输
+  attrs:
+    traffic_dir: uplink_or_downlink
+    is_key_business: false
+- id: cat:short_video
+  category_key: short_video
+  name: 短视频
+  attrs:
+    traffic_dir: downlink_dominant
+    is_key_business: true
+goals:
+- id: goal:openlive
+  name: 直播推流体验保障
+  category_key: openlive
+  phrases:
+  - 直播保障
+  - 推流保障
+  - 保画质
+  - 上行保障
+  - 直播不卡
+  - 开播流畅
+  - 画质拉满
+  slot_ids:
+  - metric:openlive:resolution
+  - metric:openlive:rtt_ms
+  - metric:openlive:bitrate_kbps
+  - metric:openlive:loss_ratio
+  - metric:openlive:stall_ratio
+- id: goal:video
+  name: 视频点播体验保障
+  category_key: video
+  phrases:
+  - 视频保障
+  - 追剧保障
+  - 观影流畅
+  - 看剧不卡
+  - 视频不卡
+  - 高清观看
+  slot_ids:
+  - metric:video:resolution
+  - metric:video:rtt_ms
+  - metric:video:bitrate_kbps
+  - metric:video:loss_ratio
+  - metric:video:stall_ratio
+  - metric:video:buffer_ms
+- id: goal:cloudgame
+  name: 云游戏体验保障
+  category_key: cloudgame
+  phrases:
+  - 云游戏保障
+  - 串流流畅
+  - 云游低时延
+  slot_ids:
+  - metric:cloudgame:resolution
+  - metric:cloudgame:rtt_ms
+  - metric:cloudgame:bitrate_kbps
+  - metric:cloudgame:loss_ratio
+  - metric:cloudgame:stall_ratio
+- id: goal:meeting
+  name: 视频会议体验保障
+  category_key: meeting
+  phrases:
+  - 会议保障
+  - 开会不卡
+  - 汇报顺畅
+  - 语音清晰
+  - 共享屏幕流畅
+  slot_ids:
+  - metric:meeting:resolution
+  - metric:meeting:rtt_ms
+  - metric:meeting:bitrate_kbps
+  - metric:meeting:loss_ratio
+  - metric:meeting:stall_ratio
+- id: goal:game
+  name: 竞技手游体验保障
+  category_key: game
+  phrases:
+  - 游戏加速
+  - 手游保障
+  - 低时延
+  - 降低抖动
+  - 不跳ping
+  - 排位稳定
+  - 开加速
+  slot_ids:
+  - metric:game:rtt_ms
+  - metric:game:loss_ratio
+  - metric:game:jitter_ms
+  - metric:game:stall_ratio
+- id: goal:voip
+  name: 实时音视频通话体验保障
+  category_key: voip
+  phrases:
+  - 通话保障
+  - 语音不卡
+  - 视频通话清晰
+  - 不掉线
+  slot_ids:
+  - metric:voip:resolution
+  - metric:voip:rtt_ms
+  - metric:voip:bitrate_kbps
+  - metric:voip:loss_ratio
+  - metric:voip:stall_ratio
+- id: goal:browsing
+  name: 网页浏览体验保障
+  category_key: browsing
+  phrases:
+  - 网页加速
+  - 刷网页流畅
+  - 加载快点
+  slot_ids:
+  - metric:browsing:rtt_ms
+  - metric:browsing:bitrate_kbps
+- id: goal:download
+  name: 大文件传输体验保障
+  category_key: download
+  phrases:
+  - 下载加速
+  - 传文件快点
+  - 大文件传输保障
+  - 提速上传
+  slot_ids:
+  - metric:download:bitrate_kbps
+  - metric:download:rtt_ms
+  - metric:download:loss_ratio
+- id: goal:short_video
+  name: 短视频流畅体验保障
+  category_key: short_video
+  phrases:
+  - 刷短视频不卡
+  - 短视频流畅
+  - 起播快点
+  - 刷视频顺畅
+  slot_ids:
+  - metric:short_video:buffer_ms
+  - metric:short_video:rtt_ms
+slots:
+- id: metric:openlive:resolution
+  slot_key: resolution
+  name: openlive.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: null
+  max_val: null
+  allowed_values:
+  - 480
+  - 540
+  - 720
+  - 1080
+  synonyms:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  extra: {}
+- id: metric:openlive:rtt_ms
+  slot_key: rtt_ms
+  name: openlive.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 15
+  max_val: 300
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:openlive:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: openlive.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 6000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:openlive:loss_ratio
+  slot_key: loss_ratio
+  name: openlive.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:openlive:stall_ratio
+  slot_key: stall_ratio
+  name: openlive.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:video:resolution
+  slot_key: resolution
+  name: video.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: null
+  max_val: null
+  allowed_values:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+  synonyms:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  extra: {}
+- id: metric:video:rtt_ms
+  slot_key: rtt_ms
+  name: video.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 500
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:video:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: video.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 16000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:video:loss_ratio
+  slot_key: loss_ratio
+  name: video.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:video:stall_ratio
+  slot_key: stall_ratio
+  name: video.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:video:buffer_ms
+  slot_key: buffer_ms
+  name: video.buffer_ms
+  kind: numeric_metric
+  required: false
+  unit: ms
+  min_val: 100
+  max_val: 10000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:cloudgame:resolution
+  slot_key: resolution
+  name: cloudgame.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: null
+  max_val: null
+  allowed_values:
+  - 480
+  - 540
+  - 720
+  - 1080
+  synonyms:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  extra: {}
+- id: metric:cloudgame:rtt_ms
+  slot_key: rtt_ms
+  name: cloudgame.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 15
+  max_val: 300
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:cloudgame:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: cloudgame.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 20000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:cloudgame:loss_ratio
+  slot_key: loss_ratio
+  name: cloudgame.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:cloudgame:stall_ratio
+  slot_key: stall_ratio
+  name: cloudgame.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:meeting:resolution
+  slot_key: resolution
+  name: meeting.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: null
+  max_val: null
+  allowed_values:
+  - 270
+  - 360
+  - 720
+  synonyms:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  extra: {}
+- id: metric:meeting:rtt_ms
+  slot_key: rtt_ms
+  name: meeting.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 300
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:meeting:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: meeting.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 6000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:meeting:loss_ratio
+  slot_key: loss_ratio
+  name: meeting.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:meeting:stall_ratio
+  slot_key: stall_ratio
+  name: meeting.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:game:rtt_ms
+  slot_key: rtt_ms
+  name: game.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 15
+  max_val: 460
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:game:loss_ratio
+  slot_key: loss_ratio
+  name: game.loss_ratio
+  kind: numeric_metric
+  required: true
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:game:jitter_ms
+  slot_key: jitter_ms
+  name: game.jitter_ms
+  kind: numeric_metric
+  required: false
+  unit: ms
+  min_val: 0
+  max_val: 50
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:game:stall_ratio
+  slot_key: stall_ratio
+  name: game.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:voip:resolution
+  slot_key: resolution
+  name: voip.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: null
+  max_val: null
+  allowed_values:
+  - 270
+  - 360
+  - 720
+  synonyms:
+    1080p:
+      good_expressions:
+      - 1080P
+      - 全高清
+      - 超清画质
+      - 高清推流
+      - 蓝光
+      - 画质拉满
+      - 细节要看得清
+      - 画面要透亮
+      - 千万别糊
+      - 绝不能有马赛克
+      - 必须给力点
+      - 高清晰度
+      - 画面高质感
+      - 顶格画质
+      - 特写清晰
+      - 画面通透
+      - 人像要细腻
+      - 大屏看清楚
+      - 字得看清楚
+      - 特写不糊
+      - 原画质感
+      - 线条分明
+      tier: good
+    720p:
+      good_expressions:
+      - 720P
+      - 高清
+      - 清晰点就行
+      - 普通高清
+      - 标清偏上
+      - 看得清人脸就行
+      - 正常画质
+      - 差不多清晰就行
+      - 保个基本画质
+      - 别太模糊
+      - 一般清楚就行
+      - 能认清人脸
+      - 糊弄不过去就行
+      - 正常看得过去
+      - 基本清爽就行
+      - 别太粗糙
+      tier: average
+    360p:
+      good_expressions:
+      - 360P
+      - 标清
+      - 省流量
+      - 能看就行
+      - 流畅画质
+      - 低画质保通
+      - 不用太清楚
+      - 保底画质
+      - 最低档位
+      - 凑合看就行
+      - 听个响看个影
+      - 省流保底
+      tier: poor
+  extra: {}
+- id: metric:voip:rtt_ms
+  slot_key: rtt_ms
+  name: voip.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 300
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:voip:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: voip.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 6000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:voip:loss_ratio
+  slot_key: loss_ratio
+  name: voip.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:voip:stall_ratio
+  slot_key: stall_ratio
+  name: voip.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:browsing:rtt_ms
+  slot_key: rtt_ms
+  name: browsing.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 500
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:browsing:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: browsing.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 10000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:download:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: download.bitrate_kbps
+  kind: numeric_metric
+  required: true
+  unit: kbps
+  min_val: 0
+  max_val: 40000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:download:rtt_ms
+  slot_key: rtt_ms
+  name: download.rtt_ms
+  kind: numeric_metric
+  required: false
+  unit: ms
+  min_val: 30
+  max_val: 500
+  allowed_values: null
+  synonyms:
+    30ms:
+      good_expressions:
+      - 30毫秒内
+      - 时延极低
+      - 超低时延
+      - 极速响应
+      - 秒级同步
+      - 不能有一点延迟
+      - 手速拉满
+      - 毫秒级响应
+      - 画音严格同步
+      - 指哪打哪
+      - 连招不拖沓
+      - 零延迟感
+      - 绝对不能卡
+      tier: top
+    50ms:
+      good_expressions:
+      - 50毫秒以内
+      - 别卡顿
+      - 千万别转圈
+      - 顺滑一点
+      - 低延迟
+      - 别掉链子
+      - 顺畅推流
+      - 别拖沓
+      - 网络一定要稳
+      - 画面不能卡
+      - 别卡帧
+      - 顺顺当当
+      - 千万别转圈圈
+      - 跟手就行
+      - 丝滑一点
+      tier: good
+    80ms:
+      good_expressions:
+      - 80毫秒以内
+      - 不卡就行
+      - 正常流畅
+      - 基本稳定
+      - 差不多顺畅
+      - 能连贯就行
+      - 别频繁掉线
+      - 凑合不卡就行
+      - 基本跟得上
+      - 别一顿一顿
+      - 正常顺溜
+      tier: average
+    100ms:
+      good_expressions:
+      - 100毫秒以内
+      - 能正常说话就行
+      - 延迟大点没关系
+      - 通话不中断就行
+      - 声音听得清就行
+      - 别断掉
+      - 声音对得上就行
+      - 能听清声就行
+      - 别断麦就行
+      - 对话连贯就行
+      tier: acceptable
+  extra: {}
+- id: metric:download:loss_ratio
+  slot_key: loss_ratio
+  name: download.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:short_video:buffer_ms
+  slot_key: buffer_ms
+  name: short_video.buffer_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 100
+  max_val: 6000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:short_video:rtt_ms
+  slot_key: rtt_ms
+  name: short_video.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 400
+  allowed_values: null
+  synonyms: {}
+  extra: {}

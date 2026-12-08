@@ -1,0 +1,76 @@
+domain_id: energy_saving
+name: 端网意图节能
+enabled: true
+intent_type_aliases:
+- 端网意图节能
+- 终端节能
+- 双向省电
+positive_actions:
+- 开启省电
+- 省电
+- 节能
+- 延长续航
+- 降低功耗
+- 双向省电
+negatable_actions:
+- 省电
+- 节能
+- 断网省电
+sub_service_category_map:
+  双向省电: terminal_energy
+  端网节能: terminal_energy
+  低功耗待机: terminal_energy
+slot_synonyms: {}
+categories:
+- id: cat:terminal_energy
+  category_key: terminal_energy
+  name: 端网协同节能
+  attrs: {}
+goals:
+- id: goal:terminal_energy
+  name: 终端续航与双向省电
+  category_key: terminal_energy
+  phrases:
+  - 双向省电
+  - 端网节能
+  - 延长续航
+  - 深度省电
+  - 低功耗模式
+  - 省点电
+  slot_ids:
+  - slot:energy:power_mode
+  - slot:energy:battery_pct
+slots:
+- id: slot:energy:power_mode
+  slot_key: power_mode
+  name: energy.power_mode
+  kind: enum_text
+  required: false
+  allowed_values:
+  - 双向省电
+  - 深度省电
+  - 轻度省电
+  synonyms:
+    双向省电:
+      good_expressions:
+      - 双向省电模式
+      - 端网协同省电
+      - 端网节能
+    深度省电:
+      good_expressions:
+      - 超级省电
+      - 极致省电
+      - 强力省电
+    轻度省电:
+      good_expressions:
+      - 轻度省电
+      - 普通省电
+- id: slot:energy:battery_pct
+  slot_key: battery_pct
+  name: energy.battery_pct
+  kind: numeric_metric
+  required: false
+  unit: '%'
+  min_val: 1
+  max_val: 100
+  synonyms: {}

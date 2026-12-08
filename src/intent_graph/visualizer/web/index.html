@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>静态业务本体图谱与句内关系子图联调台</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>静态业务本体图谱 · 句内子图联调台</h1>
+      <div id="graph-stats" class="stats-pills">加载中...</div>
+    </div>
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="布局模式">
+        <button id="btn-layout-layered" class="seg-btn active" type="button">分层拓扑</button>
+        <button id="btn-layout-force" class="seg-btn" type="button">力导向网络</button>
+      </div>
+      <button id="btn-only-hit" class="ctrl-btn" type="button" disabled>只看本次命中</button>
+      <button id="btn-fit" class="ctrl-btn" type="button">自适应缩放</button>
+      <button id="btn-clear-focus" class="ctrl-btn" type="button">重置高亮</button>
+      <button id="btn-theme" class="ctrl-btn" type="button">切换 GitHub 浅白</button>
+    </div>
+  </header>
+
+  <section class="filterbar">
+    <div class="filter-group">
+      <span class="filter-label">业务域</span>
+      <div id="domain-filters" class="chip-row"></div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">节点类型</span>
+      <div id="type-filters" class="chip-row"></div>
+    </div>
+    <div class="search-box">
+      <input id="node-search" type="text" placeholder="搜索实体 / 别名 / 场景 / 指标..." autocomplete="off" />
+      <div id="search-dropdown" class="search-dropdown hidden"></div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <div class="canvas-pane">
+      <svg id="ontology-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="canvas-legend" id="canvas-legend"></div>
+      <div class="canvas-hint">滚轮缩放 · 空白处拖拽平移 · 点击节点查看详情与上下游路径 · 拖拽节点可微调位置</div>
+    </div>
+    <aside class="inspector-pane" id="inspector-pane">
+      <div class="pane-header">
+        <h2>节点与路径详情</h2>
+        <span id="inspector-badge" class="badge muted">未选中</span>
+      </div>
+      <div id="inspector-body" class="inspector-body">
+        <p class="empty-tip">点击画布中的任意节点，或在顶部搜索框检索实体别名，即可在此查看其完整属性、同义表达词表和上下游关联边。</p>
+      </div>
+    </aside>
+  </main>
+
+  <section class="workbench" id="workbench">
+    <div class="workbench-header">
+      <div class="workbench-title">
+        <h2>在线句内关系子图联调</h2>
+        <span class="sub-hint">实时调用 SentenceSubgraphBuilder，拆解句内子图并联动高亮上方静态本体图谱</span>
+      </div>
+      <button id="btn-toggle-workbench" class="ctrl-btn" type="button">收起 / 展开</button>
+    </div>
+    <div class="workbench-content" id="workbench-content">
+      <div class="input-bar">
+        <select id="source-select" title="请求来源">
+          <option value="src:UE">来源：UE（终端用户）</option>
+          <option value="src:AF">来源：AF（应用功能）</option>
+          <option value="src:NET">来源：网内（内部闭环）</option>
+        </select>
+        <select id="focus-entity-select" title="会话焦点实体（测试省略指代继承）">
+          <option value="">会话焦点：无（首轮）</option>
+        </select>
+        <input id="utterance-input" type="text" placeholder="输入一句业务指令，如：今晚8点到10点，把抖音开播画质保到720P，不对改成1080P；顺便保下王者抖动≤20ms，别降档" />
+        <button id="btn-analyze" class="primary-btn" type="button">解析并联动高亮</button>
+      </div>
+      <div class="sample-bar">
+        <span class="filter-label">快捷样例</span>
+        <div id="sample-chips" class="chip-row"></div>
+      </div>
+      <div class="workbench-grid">
+        <div class="subgraph-panel">
+          <div class="panel-subhead">
+            <span>句内关系子图（SubIntentGraph）</span>
+            <span id="subgraph-meta" class="muted-text">等待解析</span>
+          </div>
+          <div id="subgraph-canvas-wrap" class="subgraph-canvas-wrap">
+            <div class="empty-tip">点击上方「解析并联动高亮」或任一快捷样例，查看拆出的子意图节点、共享条件、否定作用域与自纠错关系。</div>
+          </div>
+        </div>
+        <div class="result-panel">
+          <div class="panel-subhead">
+            <span>路由判定与本体校验摘要</span>
+            <span id="route-badge" class="badge muted">未运行</span>
+          </div>
+          <div id="analysis-summary" class="analysis-summary">
+            <div class="empty-tip">解析结果将显示话语行为、子意图闭合状态、候选/排除场景、不支持参数拦截及原始 JSON。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/assets/ontology_view.js"></script>
+  <script src="/assets/subgraph_view.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+version: '1.0'
+sources:
+- id: src:UE
+  name: UE
+  cn: 终端用户请求
+- id: src:AF
+  name: AF
+  cn: 应用功能网元请求
+- id: src:NET
+  name: 网内
+  cn: 网络内部策略请求
