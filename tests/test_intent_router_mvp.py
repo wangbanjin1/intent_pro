@@ -28,7 +28,7 @@ def test_compile_lint_and_multi_domain_golden_regression() -> None:
     bundle = compile_rule_bundle(CONFIGS_DIR)
     assert "network_assurance" in bundle.domains
     assert "energy_saving" in bundle.domains
-    assert len(bundle.scenes) == 12  # 11 network_assurance + 1 energy_saving
+    assert len(bundle.scenes) == 13  # 12 network_assurance + 1 energy_saving
 
     lint = lint_rule_bundle(bundle)
     assert lint.passed, f"Unexpected lint errors: {lint.to_dict()}"

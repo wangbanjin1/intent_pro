@@ -24,6 +24,15 @@ from .models import (
     SessionFocus,
     SessionState,
 )
+from .extractor import ElementExtractor, ExtractedGoal, ExtractedObject, ExtractionResult, SyntaxCue
+from .normalizer import (
+    DataNormalizer,
+    LexiconSpanMatch,
+    NormalizationResult,
+    NormalizedTimeExpression,
+    NumericUnitMatch,
+    parse_cn_or_arabic_number,
+)
 from .preprocessor import DomainAgnosticPreprocessor
 from .rule_compiler import CompiledRuleBundle, DomainPack, compile_rule_bundle
 from .rule_linter import LintIssue, LintReport, lint_rule_bundle

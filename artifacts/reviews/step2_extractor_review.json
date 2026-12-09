@@ -1,0 +1,1205 @@
+[
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T01_M1_POS",
+    "extraction": {
+      "request_id": "USER_004_T01_M1_POS",
+      "input_modality": "natural_language",
+      "normalized_text": "哎我说,今晚在出差酒店房间想打王者荣耀,八点到九点一小时,照旧来就行,别掉链子啊,这波有点悬,赶片呢先这样。",
+      "objects": [
+        {
+          "raw_text": "王者荣耀",
+          "span": [
+            15,
+            19
+          ],
+          "canonical_name": "王者荣耀·游戏",
+          "candidate_entity_ids": [
+            "ent:王者荣耀:游戏",
+            "ent:王者荣耀:竞技手游"
+          ],
+          "resolved_entity_id": "ent:王者荣耀:游戏",
+          "category_keys": [
+            "game"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:game",
+          "goal_name": "竞技手游体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "别掉链子"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-01-23 20:00-21:00",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "八点到九点",
+          "span": [
+            20,
+            25
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 60,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "八点到九点",
+          "span": [
+            20,
+            25
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "eq",
+          "raw_text": "别掉链子",
+          "span": [
+            35,
+            39
+          ],
+          "domain_id": "network_assurance"
+        }
+      ],
+      "locations": [
+        "出差酒店房间"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [
+        "照旧"
+      ],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T02_M2_POS",
+    "extraction": {
+      "request_id": "USER_004_T02_M2_POS",
+      "input_modality": "natural_language",
+      "normalized_text": "哎我说,今晚九点半到十一点,老规矩,最近晚上常玩的那个娱乐应用,帮我保一下,别掉链子啊。",
+      "objects": [],
+      "goals": [],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-02-12 21:30-23:00",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "今晚九点半到十一点",
+          "span": [
+            4,
+            13
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 90,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "今晚九点半到十一点",
+          "span": [
+            4,
+            13
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "eq",
+          "raw_text": "别掉链子",
+          "span": [
+            38,
+            42
+          ],
+          "domain_id": "network_assurance"
+        }
+      ],
+      "locations": [],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保一下"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [
+        {
+          "kind": "pronoun",
+          "raw": "那个"
+        }
+      ],
+      "memory_cues": [
+        "老规矩",
+        "常玩的那个"
+      ],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T03_I2_POS",
+    "extraction": {
+      "request_id": "USER_004_T03_I2_POS",
+      "input_modality": "natural_language",
+      "normalized_text": "哎我说,今晚七点半开始,想用腾讯START云游戏玩一个半小时,请问能帮我开一下保障吗?",
+      "objects": [
+        {
+          "raw_text": "腾讯START云游戏",
+          "span": [
+            14,
+            24
+          ],
+          "canonical_name": "腾讯START云游戏·云游戏串流",
+          "candidate_entity_ids": [
+            "ent:腾讯START云游戏:云游戏串流"
+          ],
+          "resolved_entity_id": "ent:腾讯START云游戏:云游戏串流",
+          "category_keys": [
+            "cloudgame"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-02-18 19:30-21:00",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "今晚七点半 + 玩一个半小时",
+          "span": [
+            4,
+            30
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 90,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "今晚七点半 + 玩一个半小时",
+          "span": [
+            4,
+            30
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T04_F2_POS",
+    "extraction": {
+      "request_id": "USER_004_T04_F2_POS",
+      "input_modality": "semi_structured_3gpp_opt1",
+      "normalized_text": "项目同步会;今晚按平时工作日老时间,老规矩;地点:剪辑室工位;老规矩;申请在指定时段对项目同步会做体验保障",
+      "objects": [],
+      "goals": [],
+      "slots": [],
+      "locations": [
+        "剪辑室工位"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障",
+        "申请"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [
+        "老规矩",
+        "老时间",
+        "按平时",
+        "平时工作日"
+      ],
+      "syntax_cues": [
+        {
+          "pattern_type": "parallel",
+          "marker": ";",
+          "span": [
+            5,
+            6
+          ]
+        },
+        {
+          "pattern_type": "parallel",
+          "marker": ";",
+          "span": [
+            21,
+            22
+          ]
+        },
+        {
+          "pattern_type": "parallel",
+          "marker": ";",
+          "span": [
+            30,
+            31
+          ]
+        },
+        {
+          "pattern_type": "parallel",
+          "marker": ";",
+          "span": [
+            34,
+            35
+          ]
+        }
+      ],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T05_F3_POS",
+    "extraction": {
+      "request_id": "USER_004_T05_F3_POS",
+      "input_modality": "natural_language",
+      "normalized_text": "哎我说,今天18:30在客户展区外场有个正式客户远程路演,帮我用腾讯会议开一下保障。画面得清晰不糊,起码720P高清,延迟别超50毫秒,别掉链子啊。时长就按上次办的那张保障单排,赶片呢先这样。",
+      "objects": [
+        {
+          "raw_text": "腾讯会议",
+          "span": [
+            32,
+            36
+          ],
+          "canonical_name": "腾讯会议·会议",
+          "candidate_entity_ids": [
+            "ent:腾讯会议:会议",
+            "ent:腾讯会议:视频会议",
+            "ent:腾讯会议:屏幕共享汇报"
+          ],
+          "resolved_entity_id": "ent:腾讯会议:会议",
+          "category_keys": [
+            "meeting"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:meeting",
+          "goal_name": "视频会议体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "720P"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "resolution",
+          "value": 720,
+          "unit": "p",
+          "op": "ge",
+          "raw_text": "720P",
+          "span": [
+            52,
+            56
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "le",
+          "raw_text": "延迟别超50毫秒",
+          "span": [
+            59,
+            67
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "time_range",
+          "value": "2026-02-20 18:30-",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "18:30",
+          "span": [
+            6,
+            11
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [
+        "客户展区外场"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [
+        "按上次",
+        "上次办的那张"
+      ],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T06_M2_NEG",
+    "extraction": {
+      "request_id": "USER_004_T06_M2_NEG",
+      "input_modality": "natural_language",
+      "normalized_text": "哎我说,帮我预约一下B站的视频保障,今天大约83分钟后开始,需要一个半小时,在出差酒店房间用,别掉链子啊。",
+      "objects": [
+        {
+          "raw_text": "B站",
+          "span": [
+            10,
+            12
+          ],
+          "canonical_name": "哔哩哔哩·视频",
+          "candidate_entity_ids": [
+            "ent:哔哩哔哩:视频",
+            "ent:B站:视频点播"
+          ],
+          "resolved_entity_id": "ent:哔哩哔哩:视频",
+          "category_keys": [
+            "video"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:video",
+          "goal_name": "视频点播体验保障",
+          "source": "explicit_phrase",
+          "raw_trigger": "视频保障"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-02-21 19:30-21:00",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "大约83分钟后 + 需要一个半小时",
+          "span": [
+            20,
+            37
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 90,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "大约83分钟后 + 需要一个半小时",
+          "span": [
+            20,
+            37
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "eq",
+          "raw_text": "别掉链子",
+          "span": [
+            47,
+            51
+          ],
+          "domain_id": "network_assurance"
+        }
+      ],
+      "locations": [
+        "出差酒店房间"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-01",
+    "extraction": {
+      "request_id": "S-USER_001-01",
+      "input_modality": "natural_language",
+      "normalized_text": "喂,我现在在露天高山滑雪训练基地,今天中午12点半想用抖音开个直播,帮我安排一下网络保障。",
+      "objects": [
+        {
+          "raw_text": "抖音",
+          "span": [
+            27,
+            29
+          ],
+          "canonical_name": "抖音·开直播",
+          "candidate_entity_ids": [
+            "ent:抖音:开直播",
+            "ent:抖音:开直播推流"
+          ],
+          "resolved_entity_id": "ent:抖音:开直播",
+          "category_keys": [
+            "openlive"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-09-14 12:30-",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "中午12点半",
+          "span": [
+            19,
+            25
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [
+        "露天高山滑雪训练基地"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-02",
+    "extraction": {
+      "request_id": "S-USER_001-02",
+      "input_modality": "natural_language",
+      "normalized_text": "我在园区通勤班车路上,12点半要用微信跟人视频通话,麻烦帮我保障一下网络。",
+      "objects": [
+        {
+          "raw_text": "微信",
+          "span": [
+            17,
+            19
+          ],
+          "canonical_name": "微信·视频通话",
+          "candidate_entity_ids": [
+            "ent:微信:视频通话"
+          ],
+          "resolved_entity_id": "ent:微信:视频通话",
+          "category_keys": [
+            "voip"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-09-16 12:30-",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "12点半",
+          "span": [
+            11,
+            15
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [
+        "园区通勤班车路上"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-03",
+    "extraction": {
+      "request_id": "S-USER_001-03",
+      "input_modality": "natural_language",
+      "normalized_text": "我到露天高山滑雪训练基地了,12点半开始用抖音开直播,帮我安排下网络保障。",
+      "objects": [
+        {
+          "raw_text": "抖音",
+          "span": [
+            21,
+            23
+          ],
+          "canonical_name": "抖音·开直播",
+          "candidate_entity_ids": [
+            "ent:抖音:开直播",
+            "ent:抖音:开直播推流"
+          ],
+          "resolved_entity_id": "ent:抖音:开直播",
+          "category_keys": [
+            "openlive"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [],
+      "slots": [
+        {
+          "slot_key": "time_range",
+          "value": "2026-09-18 12:30-",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "12点半",
+          "span": [
+            14,
+            18
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [
+        "露天高山滑雪训练基地"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000242",
+    "extraction": {
+      "request_id": "gena-S-000242",
+      "input_modality": "natural_language",
+      "normalized_text": "帮我申请一个淘宝看直播的网络质量保障,分辨率至少720P,时延不超过20ms,时间从今天上午10点到11点半。",
+      "objects": [
+        {
+          "raw_text": "淘宝",
+          "span": [
+            6,
+            8
+          ],
+          "canonical_name": "淘宝·看直播",
+          "candidate_entity_ids": [
+            "ent:淘宝:看直播"
+          ],
+          "resolved_entity_id": "ent:淘宝:看直播",
+          "category_keys": [
+            "video"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:video",
+          "goal_name": "视频点播体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "720P"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "resolution",
+          "value": 720,
+          "unit": "p",
+          "op": "ge",
+          "raw_text": "720P",
+          "span": [
+            24,
+            28
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 20,
+          "unit": "ms",
+          "op": "le",
+          "raw_text": "时延不超过20ms",
+          "span": [
+            29,
+            38
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "time_range",
+          "value": "2026-07-21 10:00-11:30",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "上午10点到11点半",
+          "span": [
+            44,
+            54
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 90,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "上午10点到11点半",
+          "span": [
+            44,
+            54
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障",
+        "申请"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000248",
+    "extraction": {
+      "request_id": "gena-S-000248",
+      "input_modality": "natural_language",
+      "normalized_text": "明天上午10点到10点半,帮我保障一下咪咕视频,超清画质,时延控制在50ms以内,可以吗?",
+      "objects": [
+        {
+          "raw_text": "咪咕视频",
+          "span": [
+            19,
+            23
+          ],
+          "canonical_name": "咪咕·视频",
+          "candidate_entity_ids": [
+            "ent:咪咕:视频"
+          ],
+          "resolved_entity_id": "ent:咪咕:视频",
+          "category_keys": [
+            "video"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:video",
+          "goal_name": "视频点播体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "时延控制在50ms"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "le",
+          "raw_text": "时延控制在50ms",
+          "span": [
+            29,
+            38
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "time_range",
+          "value": "2026-07-27 10:00-10:30",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "上午10点到10点半",
+          "span": [
+            2,
+            12
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 30,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "上午10点到10点半",
+          "span": [
+            2,
+            12
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "resolution",
+          "value": 1080,
+          "unit": "p",
+          "op": "eq",
+          "raw_text": "超清画质",
+          "span": [
+            24,
+            28
+          ],
+          "domain_id": "network_assurance"
+        }
+      ],
+      "locations": [],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障",
+        "控制在"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000263",
+    "extraction": {
+      "request_id": "gena-S-000263",
+      "input_modality": "natural_language",
+      "normalized_text": "麻烦帮我做一下云视讯会议的网络质量保障,时间是7月26号下午5点到晚上6点,分辨率至少360P,时延控制在50毫秒以内。",
+      "objects": [
+        {
+          "raw_text": "云视讯",
+          "span": [
+            7,
+            10
+          ],
+          "canonical_name": "云视讯·会议",
+          "candidate_entity_ids": [
+            "ent:云视讯:会议"
+          ],
+          "resolved_entity_id": "ent:云视讯:会议",
+          "category_keys": [
+            "meeting"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:meeting",
+          "goal_name": "视频会议体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "360P"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "resolution",
+          "value": 360,
+          "unit": "p",
+          "op": "ge",
+          "raw_text": "360P",
+          "span": [
+            43,
+            47
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "rtt_ms",
+          "value": 50,
+          "unit": "ms",
+          "op": "le",
+          "raw_text": "时延控制在50毫秒",
+          "span": [
+            48,
+            57
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "time_range",
+          "value": "2026-07-26 17:00-18:00",
+          "unit": "",
+          "op": "eq",
+          "raw_text": "下午5点到晚上6点",
+          "span": [
+            28,
+            37
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "duration_min",
+          "value": 60,
+          "unit": "min",
+          "op": "eq",
+          "raw_text": "下午5点到晚上6点",
+          "span": [
+            28,
+            37
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "保障",
+        "控制在"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "edge/multi_neg_4k_energy",
+    "extraction": {
+      "request_id": "edge_1",
+      "input_modality": "natural_language",
+      "normalized_text": "我在高铁上,别改时长,顺便把DY上行保到720P,不对改成1080P;再保下王者抖动≤20ms、画质4K,别开省电",
+      "objects": [
+        {
+          "raw_text": "DY",
+          "span": [
+            14,
+            16
+          ],
+          "canonical_name": "抖音·开直播",
+          "candidate_entity_ids": [
+            "ent:抖音:开直播",
+            "ent:抖音:开直播推流"
+          ],
+          "resolved_entity_id": "ent:抖音:开直播",
+          "category_keys": [
+            "openlive"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        },
+        {
+          "raw_text": "王者",
+          "span": [
+            38,
+            40
+          ],
+          "canonical_name": "王者荣耀·游戏",
+          "candidate_entity_ids": [
+            "ent:王者荣耀:游戏",
+            "ent:王者荣耀:竞技手游"
+          ],
+          "resolved_entity_id": "ent:王者荣耀:游戏",
+          "category_keys": [
+            "game"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:openlive",
+          "goal_name": "直播推流体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "720P"
+        },
+        {
+          "goal_id": "goal:game",
+          "goal_name": "竞技手游体验保障",
+          "source": "slot_inferred",
+          "raw_trigger": "抖动≤20ms"
+        }
+      ],
+      "slots": [
+        {
+          "slot_key": "resolution",
+          "value": 720,
+          "unit": "p",
+          "op": "ge",
+          "raw_text": "720P",
+          "span": [
+            20,
+            24
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "resolution",
+          "value": 1080,
+          "unit": "p",
+          "op": "eq",
+          "raw_text": "1080P",
+          "span": [
+            29,
+            34
+          ],
+          "domain_id": null
+        },
+        {
+          "slot_key": "jitter_ms",
+          "value": 20,
+          "unit": "ms",
+          "op": "le",
+          "raw_text": "抖动≤20ms",
+          "span": [
+            40,
+            47
+          ],
+          "domain_id": null
+        }
+      ],
+      "locations": [
+        "高铁上"
+      ],
+      "preconditions": [],
+      "condition_logic": "AND",
+      "unsupported_params": [
+        {
+          "entity_id": "ent:王者荣耀:游戏",
+          "slot_key": "resolution",
+          "value": 2160,
+          "raw": "画质4K",
+          "reason": "category_game_unsupported_slot:resolution"
+        }
+      ],
+      "operation_type": "modify",
+      "positive_actions": [
+        "保下"
+      ],
+      "negation_scopes": [
+        {
+          "negation": "别",
+          "action": "改时长",
+          "raw": "别改时长"
+        },
+        {
+          "negation": "别",
+          "action": "省电",
+          "raw": "别开省电"
+        }
+      ],
+      "polarity": "mixed",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [
+        {
+          "pattern_type": "parallel",
+          "marker": "顺便",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "pattern_type": "parallel",
+          "marker": "再保下",
+          "span": [
+            35,
+            38
+          ]
+        },
+        {
+          "pattern_type": "parallel",
+          "marker": ";",
+          "span": [
+            34,
+            35
+          ]
+        },
+        {
+          "pattern_type": "self_correction",
+          "marker": "不对改成",
+          "span": [
+            25,
+            29
+          ]
+        },
+        {
+          "pattern_type": "self_correction",
+          "marker": "改成",
+          "span": [
+            27,
+            29
+          ]
+        }
+      ],
+      "speech_act": "EXECUTE"
+    }
+  },
+  {
+    "source_tag": "edge/consult_hypothetical",
+    "extraction": {
+      "request_id": "edge_2",
+      "input_modality": "natural_language",
+      "normalized_text": "如果给王者荣耀开加速,会多扣流量吗?",
+      "objects": [
+        {
+          "raw_text": "王者荣耀",
+          "span": [
+            3,
+            7
+          ],
+          "canonical_name": "王者荣耀·游戏",
+          "candidate_entity_ids": [
+            "ent:王者荣耀:游戏",
+            "ent:王者荣耀:竞技手游"
+          ],
+          "resolved_entity_id": "ent:王者荣耀:游戏",
+          "category_keys": [
+            "game"
+          ],
+          "domain_ids": [
+            "network_assurance"
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal_id": "goal:game",
+          "goal_name": "竞技手游体验保障",
+          "source": "explicit_phrase",
+          "raw_trigger": "开加速"
+        }
+      ],
+      "slots": [],
+      "locations": [],
+      "preconditions": [
+        "如果给王者荣耀开加速"
+      ],
+      "condition_logic": "AND",
+      "unsupported_params": [],
+      "operation_type": "create",
+      "positive_actions": [
+        "加速"
+      ],
+      "negation_scopes": [],
+      "polarity": "positive",
+      "coreferences": [],
+      "memory_cues": [],
+      "syntax_cues": [
+        {
+          "pattern_type": "conditional",
+          "marker": "如果",
+          "span": [
+            0,
+            2
+          ]
+        }
+      ],
+      "speech_act": "NON_EXECUTE_CONSULT"
+    }
+  }
+]

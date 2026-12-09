@@ -45,15 +45,19 @@ residual_risk_keywords:
 - 要是
 memory_reference_cues:
 - 老样子
+- 老规矩
+- 照旧
 - 老时间
 - 按平时
 - 平时工作日
 - 按上次
+- 上次办的那张
 - 上周
 - 前天
 - 昨天那次
 - 顺畅那次
 - 常用的那个
+- 常玩的那个
 operation_cues:
   cancel:
   - 取消

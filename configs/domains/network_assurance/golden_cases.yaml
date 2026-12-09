@@ -37,3 +37,9 @@ cases:
   text: 把星辰直播Pro的画质保到1080P，时延不超过50ms
   source: src:UE
   expected_route: TO_SMALL_MODEL_UNDETERMINED
+- id: na_watch_live_qos
+  text: 帮我申请一个淘宝看直播的网络质量保障，分辨率至少720P，时延不超过20ms
+  source: src:UE
+  expected_sub_decisions:
+  - decision: DETERMINED_SCENE
+    scene_id: scene:watch_live_qos

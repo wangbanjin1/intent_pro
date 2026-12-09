@@ -17,6 +17,7 @@ scenes:
   - time_range
   - location
   confusable_scenes:
+  - scene:watch_live_qos
   - scene:video_qos
   excluded_by_negations: []
   scene_switch_fields:
@@ -29,6 +30,39 @@ scenes:
       - openlive
     - any:
       - has_goal: goal:openlive
+      - has_valid_domain_slot: true
+      - has_positive_action: true
+- scene_id: scene:watch_live_qos
+  name: 看直播保障
+  domain_id: network_assurance
+  allowed_sources:
+  - src:AF
+  - src:NET
+  - src:UE
+  target_categories:
+  - watch_live
+  supported_goals:
+  - goal:watch_live
+  required_slots:
+  - entity
+  - metric_or_goal
+  optional_slots:
+  - time_range
+  - location
+  confusable_scenes:
+  - scene:openlive_qos
+  - scene:video_qos
+  excluded_by_negations: []
+  scene_switch_fields:
+  - entity
+  - sub_service
+  - category_key
+  match_condition:
+    all:
+    - category_in:
+      - watch_live
+    - any:
+      - has_goal: goal:watch_live
       - has_valid_domain_slot: true
       - has_positive_action: true
 - scene_id: scene:video_qos
@@ -49,6 +83,7 @@ scenes:
   - time_range
   - location
   confusable_scenes:
+  - scene:watch_live_qos
   - scene:openlive_qos
   excluded_by_negations: []
   scene_switch_fields:

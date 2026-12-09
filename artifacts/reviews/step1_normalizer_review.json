@@ -1,0 +1,606 @@
+[
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T01_M1_POS",
+    "result": {
+      "request_id": "USER_004_T01_M1_POS",
+      "input_modality": "natural_language",
+      "request_time": "2026-01-23 18:49:00",
+      "raw_text": "哎我说，今晚在出差酒店房间想打王者荣耀，八点到九点一小时，照旧来就行，别掉链子啊，这波有点悬，赶片呢先这样。",
+      "normalized_text": "哎我说,今晚在出差酒店房间想打王者荣耀,八点到九点一小时,照旧来就行,别掉链子啊,这波有点悬,赶片呢先这样。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "王者荣耀",
+          "span": [
+            15,
+            19
+          ],
+          "canonical_name": "王者荣耀·游戏",
+          "candidate_entity_ids": [
+            "ent:王者荣耀:游戏",
+            "ent:王者荣耀:竞技手游"
+          ],
+          "resolved_entity_id": "ent:王者荣耀:游戏",
+          "disambiguation_cue": ""
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "explicit_range",
+          "raw_text": "八点到九点",
+          "span": [
+            20,
+            25
+          ],
+          "target_date": "2026-01-23",
+          "start_time": "20:00",
+          "end_time": "21:00",
+          "duration_min": 60,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T02_M2_POS",
+    "result": {
+      "request_id": "USER_004_T02_M2_POS",
+      "input_modality": "natural_language",
+      "request_time": "2026-02-12 20:46:00",
+      "raw_text": "哎我说，今晚九点半到十一点，老规矩，最近晚上常玩的那个娱乐应用，帮我保一下，别掉链子啊。",
+      "normalized_text": "哎我说,今晚九点半到十一点,老规矩,最近晚上常玩的那个娱乐应用,帮我保一下,别掉链子啊。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "explicit_range",
+          "raw_text": "今晚九点半到十一点",
+          "span": [
+            4,
+            13
+          ],
+          "target_date": "2026-02-12",
+          "start_time": "21:30",
+          "end_time": "23:00",
+          "duration_min": 90,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T03_I2_POS",
+    "result": {
+      "request_id": "USER_004_T03_I2_POS",
+      "input_modality": "natural_language",
+      "request_time": "2026-02-18 18:34:00",
+      "raw_text": "哎我说，今晚七点半开始，想用腾讯START云游戏玩一个半小时，请问能帮我开一下保障吗？",
+      "normalized_text": "哎我说,今晚七点半开始,想用腾讯START云游戏玩一个半小时,请问能帮我开一下保障吗?",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "腾讯START云游戏",
+          "span": [
+            14,
+            24
+          ],
+          "canonical_name": "腾讯START云游戏·云游戏串流",
+          "candidate_entity_ids": [
+            "ent:腾讯START云游戏:云游戏串流"
+          ],
+          "resolved_entity_id": "ent:腾讯START云游戏:云游戏串流",
+          "disambiguation_cue": ""
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "start_plus_duration",
+          "raw_text": "今晚七点半 + 玩一个半小时",
+          "span": [
+            4,
+            30
+          ],
+          "target_date": "2026-02-18",
+          "start_time": "19:30",
+          "end_time": "21:00",
+          "duration_min": 90,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T04_F2_POS",
+    "result": {
+      "request_id": "USER_004_T04_F2_POS",
+      "input_modality": "semi_structured_3gpp_opt1",
+      "request_time": "2026-02-19 16:46:00",
+      "raw_text": "项目同步会；今晚按平时工作日老时间,老规矩;地点:剪辑室工位；老规矩；申请在指定时段对项目同步会做体验保障",
+      "normalized_text": "项目同步会;今晚按平时工作日老时间,老规矩;地点:剪辑室工位;老规矩;申请在指定时段对项目同步会做体验保障",
+      "domain_hint": "network_assurance",
+      "structured_fields": {
+        "Intent ID": "UE_DRAFT_F2_POS",
+        "Issuer/Owner": "用户本人(标准档)",
+        "Intent Priority": "普通",
+        "Intent type": "移动网络体验保障",
+        "Intent Description": "申请在指定时段对项目同步会做体验保障",
+        "Object": "项目同步会",
+        "Constraint": "今晚按平时工作日老时间,老规矩;地点:剪辑室工位",
+        "target": "老规矩"
+      },
+      "alias_matches": [],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T05_F3_POS",
+    "result": {
+      "request_id": "USER_004_T05_F3_POS",
+      "input_modality": "natural_language",
+      "request_time": "2026-02-20 17:43:00",
+      "raw_text": "哎我说，今天18:30在客户展区外场有个正式客户远程路演，帮我用腾讯会议开一下保障。画面得清晰不糊，起码720P高清，延迟别超50毫秒，别掉链子啊。时长就按上次办的那张保障单排，赶片呢先这样。",
+      "normalized_text": "哎我说,今天18:30在客户展区外场有个正式客户远程路演,帮我用腾讯会议开一下保障。画面得清晰不糊,起码720P高清,延迟别超50毫秒,别掉链子啊。时长就按上次办的那张保障单排,赶片呢先这样。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "腾讯会议",
+          "span": [
+            32,
+            36
+          ],
+          "canonical_name": "腾讯会议·会议",
+          "candidate_entity_ids": [
+            "ent:腾讯会议:会议",
+            "ent:腾讯会议:视频会议",
+            "ent:腾讯会议:屏幕共享汇报"
+          ],
+          "resolved_entity_id": "ent:腾讯会议:会议",
+          "disambiguation_cue": ""
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [
+        {
+          "slot_key": "resolution",
+          "raw_text": "720P",
+          "span": [
+            52,
+            56
+          ],
+          "standard_value": 720,
+          "standard_unit": "p",
+          "comparison_op": "ge"
+        },
+        {
+          "slot_key": "rtt_ms",
+          "raw_text": "延迟别超50毫秒",
+          "span": [
+            59,
+            67
+          ],
+          "standard_value": 50,
+          "standard_unit": "ms",
+          "comparison_op": "le"
+        }
+      ],
+      "time_matches": [
+        {
+          "expr_type": "start_only",
+          "raw_text": "18:30",
+          "span": [
+            6,
+            11
+          ],
+          "target_date": "2026-02-20",
+          "start_time": "18:30",
+          "end_time": null,
+          "duration_min": null,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "hybrid_memory_data/USER_004_T06_M2_NEG",
+    "result": {
+      "request_id": "USER_004_T06_M2_NEG",
+      "input_modality": "natural_language",
+      "request_time": "2026-02-21 18:07:00",
+      "raw_text": "哎我说，帮我预约一下B站的视频保障，今天大约83分钟后开始，需要一个半小时，在出差酒店房间用，别掉链子啊。",
+      "normalized_text": "哎我说,帮我预约一下B站的视频保障,今天大约83分钟后开始,需要一个半小时,在出差酒店房间用,别掉链子啊。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [],
+      "abbreviation_matches": [
+        {
+          "match_type": "abbreviation",
+          "raw_text": "B站",
+          "span": [
+            10,
+            12
+          ],
+          "canonical_name": "哔哩哔哩·视频",
+          "candidate_entity_ids": [
+            "ent:哔哩哔哩:视频",
+            "ent:B站:视频点播"
+          ],
+          "resolved_entity_id": "ent:哔哩哔哩:视频",
+          "disambiguation_cue": "视频"
+        }
+      ],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "relative_offset_plus_duration",
+          "raw_text": "大约83分钟后 + 需要一个半小时",
+          "span": [
+            20,
+            37
+          ],
+          "target_date": "2026-02-21",
+          "start_time": "19:30",
+          "end_time": "21:00",
+          "duration_min": 90,
+          "relative_offset_min": 83
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-01",
+    "result": {
+      "request_id": "S-USER_001-01",
+      "input_modality": "natural_language",
+      "request_time": "2026年09月14日12时15分",
+      "raw_text": "喂，我现在在露天高山滑雪训练基地，今天中午12点半想用抖音开个直播，帮我安排一下网络保障。",
+      "normalized_text": "喂,我现在在露天高山滑雪训练基地,今天中午12点半想用抖音开个直播,帮我安排一下网络保障。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "抖音",
+          "span": [
+            27,
+            29
+          ],
+          "canonical_name": "抖音·开直播",
+          "candidate_entity_ids": [
+            "ent:抖音:开直播",
+            "ent:抖音:开直播推流"
+          ],
+          "resolved_entity_id": "ent:抖音:开直播",
+          "disambiguation_cue": "开直播"
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "start_only",
+          "raw_text": "中午12点半",
+          "span": [
+            19,
+            25
+          ],
+          "target_date": "2026-09-14",
+          "start_time": "12:30",
+          "end_time": null,
+          "duration_min": null,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-02",
+    "result": {
+      "request_id": "S-USER_001-02",
+      "input_modality": "natural_language",
+      "request_time": "2026年09月16日12时15分",
+      "raw_text": "我在园区通勤班车路上，12点半要用微信跟人视频通话，麻烦帮我保障一下网络。",
+      "normalized_text": "我在园区通勤班车路上,12点半要用微信跟人视频通话,麻烦帮我保障一下网络。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "微信",
+          "span": [
+            17,
+            19
+          ],
+          "canonical_name": "微信·视频通话",
+          "candidate_entity_ids": [
+            "ent:微信:视频通话"
+          ],
+          "resolved_entity_id": "ent:微信:视频通话",
+          "disambiguation_cue": "视频通话"
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "start_only",
+          "raw_text": "12点半",
+          "span": [
+            11,
+            15
+          ],
+          "target_date": "2026-09-16",
+          "start_time": "12:30",
+          "end_time": null,
+          "duration_min": null,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "cross_memory_data/S-USER_001-03",
+    "result": {
+      "request_id": "S-USER_001-03",
+      "input_modality": "natural_language",
+      "request_time": "2026年09月18日12时15分",
+      "raw_text": "我到露天高山滑雪训练基地了，12点半开始用抖音开直播，帮我安排下网络保障。",
+      "normalized_text": "我到露天高山滑雪训练基地了,12点半开始用抖音开直播,帮我安排下网络保障。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "抖音",
+          "span": [
+            21,
+            23
+          ],
+          "canonical_name": "抖音·开直播",
+          "candidate_entity_ids": [
+            "ent:抖音:开直播",
+            "ent:抖音:开直播推流"
+          ],
+          "resolved_entity_id": "ent:抖音:开直播",
+          "disambiguation_cue": "开直播"
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [],
+      "time_matches": [
+        {
+          "expr_type": "start_only",
+          "raw_text": "12点半",
+          "span": [
+            14,
+            18
+          ],
+          "target_date": "2026-09-18",
+          "start_time": "12:30",
+          "end_time": null,
+          "duration_min": null,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000242",
+    "result": {
+      "request_id": "gena-S-000242",
+      "input_modality": "natural_language",
+      "request_time": "2026年07月21日02时00分",
+      "raw_text": "帮我申请一个淘宝看直播的网络质量保障，分辨率至少720P，时延不超过20ms，时间从今天上午10点到11点半。",
+      "normalized_text": "帮我申请一个淘宝看直播的网络质量保障,分辨率至少720P,时延不超过20ms,时间从今天上午10点到11点半。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "淘宝",
+          "span": [
+            6,
+            8
+          ],
+          "canonical_name": "淘宝·看直播",
+          "candidate_entity_ids": [
+            "ent:淘宝:看直播"
+          ],
+          "resolved_entity_id": "ent:淘宝:看直播",
+          "disambiguation_cue": "看直播"
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [
+        {
+          "slot_key": "resolution",
+          "raw_text": "720P",
+          "span": [
+            24,
+            28
+          ],
+          "standard_value": 720,
+          "standard_unit": "p",
+          "comparison_op": "ge"
+        },
+        {
+          "slot_key": "rtt_ms",
+          "raw_text": "时延不超过20ms",
+          "span": [
+            29,
+            38
+          ],
+          "standard_value": 20,
+          "standard_unit": "ms",
+          "comparison_op": "le"
+        }
+      ],
+      "time_matches": [
+        {
+          "expr_type": "explicit_range",
+          "raw_text": "上午10点到11点半",
+          "span": [
+            44,
+            54
+          ],
+          "target_date": "2026-07-21",
+          "start_time": "10:00",
+          "end_time": "11:30",
+          "duration_min": 90,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000248",
+    "result": {
+      "request_id": "gena-S-000248",
+      "input_modality": "natural_language",
+      "request_time": "2026年07月26日00时00分",
+      "raw_text": "明天上午10点到10点半，帮我保障一下咪咕视频，超清画质，时延控制在50ms以内，可以吗？",
+      "normalized_text": "明天上午10点到10点半,帮我保障一下咪咕视频,超清画质,时延控制在50ms以内,可以吗?",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "咪咕视频",
+          "span": [
+            19,
+            23
+          ],
+          "canonical_name": "咪咕·视频",
+          "candidate_entity_ids": [
+            "ent:咪咕:视频"
+          ],
+          "resolved_entity_id": "ent:咪咕:视频",
+          "disambiguation_cue": ""
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [
+        {
+          "slot_key": "rtt_ms",
+          "raw_text": "时延控制在50ms",
+          "span": [
+            29,
+            38
+          ],
+          "standard_value": 50,
+          "standard_unit": "ms",
+          "comparison_op": "le"
+        }
+      ],
+      "time_matches": [
+        {
+          "expr_type": "explicit_range",
+          "raw_text": "上午10点到10点半",
+          "span": [
+            2,
+            12
+          ],
+          "target_date": "2026-07-27",
+          "start_time": "10:00",
+          "end_time": "10:30",
+          "duration_min": 30,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  },
+  {
+    "source_tag": "intent_pro/T1-1/gena-S-000263",
+    "result": {
+      "request_id": "gena-S-000263",
+      "input_modality": "natural_language",
+      "request_time": "2026年07月25日05时00分",
+      "raw_text": "麻烦帮我做一下云视讯会议的网络质量保障，时间是7月26号下午5点到晚上6点，分辨率至少360P，时延控制在50毫秒以内。",
+      "normalized_text": "麻烦帮我做一下云视讯会议的网络质量保障,时间是7月26号下午5点到晚上6点,分辨率至少360P,时延控制在50毫秒以内。",
+      "domain_hint": null,
+      "structured_fields": {},
+      "alias_matches": [
+        {
+          "match_type": "alias",
+          "raw_text": "云视讯",
+          "span": [
+            7,
+            10
+          ],
+          "canonical_name": "云视讯·会议",
+          "candidate_entity_ids": [
+            "ent:云视讯:会议"
+          ],
+          "resolved_entity_id": "ent:云视讯:会议",
+          "disambiguation_cue": "会议"
+        }
+      ],
+      "abbreviation_matches": [],
+      "numeric_matches": [
+        {
+          "slot_key": "resolution",
+          "raw_text": "360P",
+          "span": [
+            43,
+            47
+          ],
+          "standard_value": 360,
+          "standard_unit": "p",
+          "comparison_op": "ge"
+        },
+        {
+          "slot_key": "rtt_ms",
+          "raw_text": "时延控制在50毫秒",
+          "span": [
+            48,
+            57
+          ],
+          "standard_value": 50,
+          "standard_unit": "ms",
+          "comparison_op": "le"
+        }
+      ],
+      "time_matches": [
+        {
+          "expr_type": "explicit_range",
+          "raw_text": "下午5点到晚上6点",
+          "span": [
+            28,
+            37
+          ],
+          "target_date": "2026-07-26",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "duration_min": 60,
+          "relative_offset_min": null
+        }
+      ],
+      "parse_errors": []
+    }
+  }
+]

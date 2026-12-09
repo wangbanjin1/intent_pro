@@ -17,22 +17,32 @@ exemplars:
   entities: [哔哩哔哩·开直播]
   goals: [直播推流体验保障]
 
+# 看直播保障 (watch_live_qos)
+- scene_id: scene:watch_live_qos
+  text: 帮我申请一个淘宝看直播的网络质量保障，分辨率至少720P，时延不超过20ms
+  entities: [淘宝·看直播]
+  goals: [看直播体验保障]
+- scene_id: scene:watch_live_qos
+  text: 今晚在抖音和斗鱼看直播比赛，画面高清不卡顿
+  entities: [抖音·看直播, 斗鱼直播·看直播]
+  goals: [看直播体验保障]
+- scene_id: scene:watch_live_qos
+  text: 哔哩哔哩看直播间，画质清晰点别转圈就行
+  entities: [哔哩哔哩·看直播]
+  goals: [看直播体验保障]
+
 # 视频点播保障 (video_qos)
-- scene_id: scene:video_qos
-  text: 帮我把看抖音直播和刷短视频的网保顺畅一点，别卡顿
-  entities: [抖音·看直播, 抖音·视频]
-  goals: [视频点播体验保障]
 - scene_id: scene:video_qos
   text: 今晚在优酷腾讯视频追剧看4K高清电影，别转圈缓冲
   entities: [优酷·视频, 腾讯视频·视频]
   goals: [视频点播体验保障]
 - scene_id: scene:video_qos
-  text: 哔哩哔哩看番剧看直播，画质清晰点不卡就行
-  entities: [哔哩哔哩·看直播, 哔哩哔哩·视频]
+  text: 哔哩哔哩看番剧点播，画质清晰点不卡就行
+  entities: [哔哩哔哩·视频]
   goals: [视频点播体验保障]
 - scene_id: scene:video_qos
-  text: 刷抖音看视频老是加载转圈，帮我提速流畅观看
-  entities: [抖音·视频]
+  text: 爱奇艺看长视频老是加载转圈，帮我提速流畅观看
+  entities: [爱奇艺·视频]
   goals: [视频点播体验保障]
 
 # 视频会议保障 (meeting_qos)

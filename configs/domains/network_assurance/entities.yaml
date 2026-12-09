@@ -48,7 +48,7 @@ entities:
   name: YY·看直播
   canonical_app: YY
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - yy
   - yy直播
@@ -176,7 +176,7 @@ entities:
   name: 哔哩哔哩·看直播
   canonical_app: 哔哩哔哩
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - B站
   - bilibili
@@ -233,7 +233,7 @@ entities:
   name: 小红书·看直播
   canonical_app: 小红书
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - xhs
   - xiaohongshu
@@ -270,7 +270,7 @@ entities:
   name: 微信·看直播
   canonical_app: 微信
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - wechat
   - weixin
@@ -332,7 +332,7 @@ entities:
   name: 快手·看直播
   canonical_app: 快手
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - kuaishou
   - 快手
@@ -371,7 +371,7 @@ entities:
   name: 抖音·看直播
   canonical_app: 抖音
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - DY
   - douyin
@@ -414,7 +414,7 @@ entities:
   name: 拼多多·看直播
   canonical_app: 拼多多
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - PDD
   - pdd
@@ -440,7 +440,7 @@ entities:
   name: 斗鱼直播·看直播
   canonical_app: 斗鱼直播
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - douyu
   - 斗鱼
@@ -464,7 +464,7 @@ entities:
   name: 淘宝·看直播
   canonical_app: 淘宝
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - taobao
   - 淘宝
@@ -507,7 +507,7 @@ entities:
   name: 爱奇艺·看直播
   canonical_app: 爱奇艺
   sub_service: 看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - iqiyi
   - 奇艺
@@ -845,7 +845,7 @@ entities:
   name: 抖音·观看直播
   canonical_app: 抖音
   sub_service: 观看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - DY
   - douyin
@@ -878,7 +878,7 @@ entities:
   name: 虎牙直播·观看直播
   canonical_app: 虎牙直播
   sub_service: 观看直播
-  category_key: video
+  category_key: watch_live
   aliases:
   - huyazhibo
   - 虎牙

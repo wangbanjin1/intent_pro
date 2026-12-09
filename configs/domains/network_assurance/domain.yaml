@@ -37,9 +37,11 @@ sub_service_category_map:
   开播: openlive
   推流: openlive
   openlive: openlive
-  看直播: video
-  观看直播: video
-  live: video
+  看直播: watch_live
+  观看直播: watch_live
+  看播: watch_live
+  直播拉流: watch_live
+  live: watch_live
   视频: video
   视频点播: video
   短视频: short_video
@@ -324,6 +326,12 @@ categories:
   attrs:
     traffic_dir: uplink_dominant
     is_key_business: true
+- id: cat:watch_live
+  category_key: watch_live
+  name: 看直播
+  attrs:
+    traffic_dir: downlink_dominant
+    is_key_business: true
 - id: cat:video
   category_key: video
   name: 视频点播
@@ -390,6 +398,23 @@ goals:
   - metric:openlive:bitrate_kbps
   - metric:openlive:loss_ratio
   - metric:openlive:stall_ratio
+- id: goal:watch_live
+  name: 看直播体验保障
+  category_key: watch_live
+  phrases:
+  - 看直播保障
+  - 直播观看保障
+  - 拉流流畅
+  - 看播不卡
+  - 直播间不卡
+  - 观赛流畅
+  slot_ids:
+  - metric:watch_live:resolution
+  - metric:watch_live:rtt_ms
+  - metric:watch_live:bitrate_kbps
+  - metric:watch_live:loss_ratio
+  - metric:watch_live:stall_ratio
+  - metric:watch_live:buffer_ms
 - id: goal:video
   name: 视频点播体验保障
   category_key: video
@@ -1706,6 +1731,78 @@ slots:
   unit: ms
   min_val: 20
   max_val: 400
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:resolution
+  slot_key: resolution
+  name: watch_live.resolution
+  kind: numeric_metric
+  required: true
+  unit: p
+  min_val: 360
+  max_val: 2160
+  allowed_values:
+  - 360
+  - 480
+  - 540
+  - 720
+  - 1080
+  - 2160
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:rtt_ms
+  slot_key: rtt_ms
+  name: watch_live.rtt_ms
+  kind: numeric_metric
+  required: true
+  unit: ms
+  min_val: 20
+  max_val: 500
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:bitrate_kbps
+  slot_key: bitrate_kbps
+  name: watch_live.bitrate_kbps
+  kind: numeric_metric
+  required: false
+  unit: kbps
+  min_val: 0
+  max_val: 16000
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:loss_ratio
+  slot_key: loss_ratio
+  name: watch_live.loss_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 0.05
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:stall_ratio
+  slot_key: stall_ratio
+  name: watch_live.stall_ratio
+  kind: numeric_metric
+  required: false
+  unit: ''
+  min_val: 0.0
+  max_val: 1.0
+  allowed_values: null
+  synonyms: {}
+  extra: {}
+- id: metric:watch_live:buffer_ms
+  slot_key: buffer_ms
+  name: watch_live.buffer_ms
+  kind: numeric_metric
+  required: false
+  unit: ms
+  min_val: 100
+  max_val: 10000
   allowed_values: null
   synonyms: {}
   extra: {}
