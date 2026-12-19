@@ -273,13 +273,17 @@ window.RuleFileView = (function () {
         <div class="vf-section-title">${esc(sid)}（共 ${arr.length} 条样例）</div>
         <table class="clean-table"><thead><tr><th>极性 / 类型</th><th>样例文本</th><th>标注要素</th></tr></thead><tbody>
           ${arr
-            .map(
-              (x) => `<tr>
+            .map((x) => {
+              const tags = []
+                .concat((x.entities || []).map((e) => `<span class="pill">${esc(e)}</span>`))
+                .concat((x.goals || []).map((g) => `<span class="pill pill-cond">${esc(g)}</span>`));
+              const extra = tags.length ? tags.join("") : esc(x.note || x.object || "-");
+              return `<tr>
               <td><span class="badge ${x.polarity === "negative" ? "badge-err" : "badge-ok"}">${esc(x.polarity || "positive")}</span></td>
               <td>${esc(x.text || x.query || JSON.stringify(x))}</td>
-              <td>${esc(x.note || x.object || "-")}</td>
-            </tr>`
-            )
+              <td>${extra}</td>
+            </tr>`;
+            })
             .join("")}
         </tbody></table>
       </div>`
